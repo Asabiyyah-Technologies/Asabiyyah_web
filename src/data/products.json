@@ -3,31 +3,36 @@
     "id": "dila",
     "slug": "dila",
     "name": "Dila",
-    "full_title": "Dila — Community Savings Platform",
+    "full_title": "Dila: Community Savings & Adashe Ledger",
     "tier": "Tier 1: Commercial Flagship",
-    "category_badge": "Community Finance OS",
+    "category_badge": "Community Ledger Software",
+    "schema_category": "BusinessApplication",
+    "operating_system": "Android, iOS, Web",
+    "languages": ["English", "Hausa"],
+    "offline_support": "Offline-first (SQLite edge sync)",
+    "stage_short": "Closed-Cohort Alpha Pilot",
     "status": "Closed-Cohort Alpha Pilot Validation",
     "status_color": "amber",
-    "tagline": "The Operating System for African Community Finance.",
-    "subhead": "Modernizing rotating savings (Adashe/Esusu/Ajo) and cooperative thrifts through code-enforced, double-entry software.",
-    "description": "Over 48.8 million Nigerian adults save in informal community groups. Dila replaces chaotic paper ledgers, fragmented WhatsApp messages, and cash tracking errors with a code-enforced double-entry ledger, deterministic payout scheduling, and printable QR cash collection bridges.",
-    "regulatory_disclaimer": "Important Institutional Notice: Dila operates strictly as a pure software infrastructure platform. Dila does NOT take custody of funds, issue loans, or operate as a bank. All financial transactions route directly through Central Bank of Nigeria (CBN)-licensed commercial banks and regulated payment service providers.",
+    "tagline": "Offline-First, Bilingual Software for Rotating Savings and Cooperatives.",
+    "subhead": "Modernizing rotating savings (Adashe, Esusu, Ajo) and cooperative thrifts in English and Hausa through code-enforced, double-entry software.",
+    "description": "Over 48.8 million Nigerian adults save in informal community groups. Dila is an offline-first, English and Hausa community savings and Adashe ledger software tool that replaces chaotic paper notebooks and WhatsApp records with a code-enforced double-entry ledger, deterministic payout scheduling, and printable QR cash reconciliation bridges.",
+    "regulatory_disclaimer": "Important Institutional Notice: Dila is a strictly non-custodial software tool built by Asabiyyah Technologies Ltd. Dila is NOT a licensed bank, payment service provider (PSP), lender, or deposit-taking institution, and it never holds or pools user funds. All financial settlements route directly through Central Bank of Nigeria (CBN)-licensed commercial banks and regulated payment providers.",
     "key_features": [
       {
         "title": "Double-Entry Ledger Engine",
-        "description": "Zero-dependency relational accounting engine enforcing mathematical debit/credit balance on local SQLite and cloud PostgreSQL."
+        "description": "Zero-dependency relational accounting engine enforcing mathematical debit and credit balance on local SQLite and cloud PostgreSQL."
+      },
+      {
+        "title": "Offline-First & Bilingual (English & Hausa)",
+        "description": "Records contributions locally without internet and supports community organizers and members in both English and Hausa."
       },
       {
         "title": "Deterministic Payout Automation",
-        "description": "Locks in rotation order algorithmically to eliminate timing disputes and favoritism."
+        "description": "Locks rotation order algorithmically upon group setup to eliminate timing disputes and favoritism."
       },
       {
         "title": "Printable QR Collection Bridge",
-        "description": "Generates high-contrast QR collection cards allowing cash and instant transfer reconciliation directly in local markets."
-      },
-      {
-        "title": "152+ Screen UI System",
-        "description": "Comprehensive design system across 20 modules covering onboarding, ledgers, payouts, receipts, CRM, and offline states."
+        "description": "Generates high-contrast QR collection cards enabling cash and transfer reconciliation directly in local markets."
       }
     ],
     "target_audience": "Group organizers, registered Multi-Purpose Cooperative Societies, market trade unions, and civil servant savings circles.",
@@ -41,23 +46,28 @@
     "id": "amana-shield",
     "slug": "amana-shield",
     "name": "AMANA SHIELD",
-    "full_title": "AMANA SHIELD — Civic Scam & Phishing Detection",
+    "full_title": "AMANA SHIELD: Civic Scam & Phishing Detection",
     "tier": "Tier 2: Civic & Intelligence Initiative",
     "category_badge": "Civic AI & Threat Intelligence",
+    "schema_category": "SecurityApplication",
+    "operating_system": "Cloud API, WhatsApp Cloud API",
+    "languages": ["English", "Hausa"],
+    "offline_support": "Low-bandwidth messaging intake",
+    "stage_short": "Functional Backend API",
     "status": "Functional Backend API & Intelligence Engine",
     "status_color": "emerald",
     "tagline": "Automated Scam and Phishing Detection for African Communities.",
     "subhead": "A multi-pillar intelligence engine protecting citizens from fraudulent government schemes, phishing links, and electoral impersonation via WhatsApp.",
-    "description": "Developed for the AI4Elections 2026 civic initiative, AMANA SHIELD combines WhatsApp Cloud API intake with procedural RAG against official databases, DNS/RDAP domain risk verification, and structured indicator extraction to give citizens clear, non-technical advisories in English and Hausa.",
+    "description": "Developed for the AI4Elections 2026 civic initiative, AMANA SHIELD combines WhatsApp Cloud API intake with procedural RAG against official registries, DNS and RDAP domain risk verification, and structured indicator extraction to deliver plain-language threat advisories in English and Hausa.",
     "regulatory_disclaimer": null,
     "key_features": [
       {
         "title": "Multi-Pillar Risk Fusion",
-        "description": "Independently analyzes message text risk, destination URL risk, and claim status without arbitrary score collapse."
+        "description": "Independently analyzes message text risk, destination URL risk, and claim status without collapsing signals into opaque scores."
       },
       {
         "title": "Grounded Uncertainty Abstention",
-        "description": "Strictly abstains as UNVERIFIED when authoritative evidence is absent: lack of evidence is never treated as proof of falsity."
+        "description": "Strictly abstains as UNVERIFIED when authoritative evidence is absent, ensuring missing records are never misclassified as proof of falsity."
       },
       {
         "title": "WhatsApp Cloud API Integration",
@@ -65,7 +75,7 @@
       },
       {
         "title": "Bilingual Reporting (English & Hausa)",
-        "description": "Translates complex cybersecurity threat indicators into plain, accessible language across Nigerian linguistic groups."
+        "description": "Translates cybersecurity phishing and impersonation indicators into clear guidance across Nigerian communities."
       }
     ],
     "target_audience": "Everyday citizens, civil society organizations, election observation missions, and fact-checking newsrooms.",
@@ -78,19 +88,24 @@
     "id": "classgpt-n",
     "slug": "classgpt-n",
     "name": "ClassGPT-N Framework",
-    "full_title": "ClassGPT-N — Multilingual Offline AI Tutoring",
+    "full_title": "ClassGPT-N: Multilingual Offline AI Tutoring",
     "tier": "Tier 3: Applied AI Research Direction",
     "category_badge": "Educational Technology & Local NLP",
+    "schema_category": "EducationalApplication",
+    "operating_system": "Local Edge Hardware (Linux, Windows)",
+    "languages": ["English", "Hausa"],
+    "offline_support": "Offline-first (local 4-bit Qwen 2.5B)",
+    "stage_short": "Demonstrated Research Prototype",
     "status": "Demonstrated Research Prototype",
     "status_color": "sky",
     "tagline": "Offline-First, Curriculum-Grounded Multilingual AI Tutoring.",
     "subhead": "Democratizing intelligent education for resource-constrained, Hausa-dominant African classrooms using local quantized models.",
-    "description": "Bypasses the requirement for expensive broadband and cloud GPUs by running quantized Qwen 2.5B models locally on standard consumer hardware. Integrates N-ATLAS speech recognition for voice-first Hausa interactions and binds responses strictly to national Nigerian educational curricula.",
+    "description": "Bypasses the requirement for expensive broadband and cloud GPUs by running quantized Qwen 2.5B models locally on standard consumer hardware. Integrates N-ATLAS speech recognition for voice-first Hausa and English interactions while binding explanations strictly to national Nigerian curricula.",
     "regulatory_disclaimer": null,
     "key_features": [
       {
         "title": "Local Quantized LLM Inference",
-        "description": "Runs 4-bit/8-bit quantized models locally on school-level edge hardware without requiring continuous internet access."
+        "description": "Runs 4-bit quantized Qwen 2.5B models locally on school-level edge hardware without requiring continuous internet access."
       },
       {
         "title": "Curriculum-Grounded RAG",
@@ -98,11 +113,11 @@
       },
       {
         "title": "Native Hausa Speech Recognition",
-        "description": "Integrated N-ATLAS acoustic speech recognition models enabling voice-first verbal questioning for young and non-literate learners."
+        "description": "Integrates N-ATLAS acoustic speech recognition models enabling voice-first questioning for young and non-literate learners."
       },
       {
         "title": "Pedagogical Mastery Tracking",
-        "description": "Agent-agnostic state tracking providing step-by-step Socratic guidance rather than immediate answer dumping."
+        "description": "State tracking providing step-by-step Socratic guidance rather than unverified answer dumping."
       }
     ],
     "target_audience": "Primary and secondary schools in low-connectivity regions, state universal basic education boards, and educational foundations.",

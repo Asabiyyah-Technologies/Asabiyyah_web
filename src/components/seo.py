@@ -9,13 +9,15 @@ import json
 
 def build_organization_node(base_url="https://www.asabiyyah.com"):
     return {
-        "@type": "Corporation",
+        "@type": ["Organization", "Corporation"],
         "@id": f"{base_url}/#organization",
         "name": "Asabiyyah Technologies Ltd",
         "legalName": "ASABIYYAH TECHNOLOGIES LTD",
         "alternateName": "Asabiyyah",
         "slogan": "Building Technology That Matters.",
         "url": f"{base_url}/",
+        "email": "info@asabiyyah.com",
+        "telephone": "+234 806 475 3943",
         "logo": {
             "@type": "ImageObject",
             "@id": f"{base_url}/#logo",
@@ -23,13 +25,14 @@ def build_organization_node(base_url="https://www.asabiyyah.com"):
             "contentUrl": f"{base_url}/assets/brand/asabiyyah-horizontal.png",
             "width": 940,
             "height": 240,
-            "caption": "Asabiyyah Technologies Ltd Corporate Logo"
+            "caption": "Asabiyyah Technologies Ltd Official Corporate Logo"
         },
         "image": f"{base_url}/assets/brand/og-asabiyyah.png",
         "description": (
-            "African technology and software engineering house incorporated in Nigeria under CAMA 2020 "
-            "(RC 9918400), building custom enterprise software, grounded applied AI systems, double-entry "
-            "process automation ledgers, and offline-first digital infrastructure."
+            "African technology and software engineering company incorporated in Nigeria under CAMA 2020 "
+            "(RC 9918400), building custom software engineering, applied AI and intelligent systems, "
+            "business process automation, data engineering and analytics, digital infrastructure, "
+            "and offline-first multilingual technology."
         ),
         "foundingDate": "2026-10-07",
         "identifier": "RC 9918400",
@@ -38,13 +41,14 @@ def build_organization_node(base_url="https://www.asabiyyah.com"):
             "https://github.com/Asabiyyah-Technologies"
         ],
         "knowsAbout": [
-            "Custom Enterprise Software Engineering",
-            "Applied Artificial Intelligence",
-            "Retrieval-Augmented Generation (RAG)",
+            "Custom Software Engineering",
+            "AI and Intelligent Systems",
+            "Business Process Automation",
+            "Data Engineering and Analytics",
+            "Digital Infrastructure",
+            "Offline-First and Multilingual Technology",
             "Double-Entry Cooperative Ledger Software",
-            "Offline-First SQLite to PostgreSQL Synchronization",
-            "Nigerian Civic Scam and Phishing Detection",
-            "Hausa Speech Recognition and Local Edge LLMs"
+            "Nigerian Civic Scam and Phishing Detection"
         ],
         "areaServed": [
             {"@type": "Country", "name": "Nigeria"},
@@ -52,7 +56,7 @@ def build_organization_node(base_url="https://www.asabiyyah.com"):
         ],
         "address": {
             "@type": "PostalAddress",
-            "streetAddress": "2, Kunya - B Mutum Road",
+            "streetAddress": "2, Kunya-B Mutum Road",
             "addressLocality": "Babura Town",
             "addressRegion": "Jigawa State",
             "postalCode": "732104",
@@ -81,7 +85,7 @@ def build_organization_node(base_url="https://www.asabiyyah.com"):
         ],
         "contactPoint": {
             "@type": "ContactPoint",
-            "telephone": "+2348064753943",
+            "telephone": "+234 806 475 3943",
             "contactType": "corporate correspondence",
             "email": "info@asabiyyah.com",
             "areaServed": ["NG", "Africa"],
@@ -97,14 +101,15 @@ def render_head(
     page_type="WebPage",
     json_ld=None,
     extra_graph_nodes=None,
-    keywords=""
+    keywords="",
+    noindex=False
 ):
     base_url = "https://www.asabiyyah.com"
     normalized_path = "/" if canonical_path in ("", "/") else canonical_path.rstrip("/")
     full_url = f"{base_url}/" if normalized_path == "/" else f"{base_url}{normalized_path}"
     full_title = (
         title
-        if "Asabiyyah Technologies Ltd" in title
+        if ("Asabiyyah Technologies Ltd" in title or "Asabiyyah" in title)
         else f"{title} | Asabiyyah Technologies Ltd"
     )
     og_image = f"{base_url}/assets/brand/og-asabiyyah.png"
@@ -113,8 +118,13 @@ def render_head(
     esc_desc = html_lib.escape(description, quote=True)
     esc_keywords = html_lib.escape(
         keywords
-        or "Asabiyyah Technologies Ltd, African software engineering, custom enterprise software Nigeria, applied AI RAG, offline-first systems, Dila Adashe software, AMANA SHIELD, ClassGPT-N",
+        or "Asabiyyah Technologies Ltd, African software engineering, custom software Nigeria, AI intelligent systems, business process automation, data engineering analytics, offline-first multilingual technology, Dila Adashe ledger, AMANA SHIELD, ClassGPT-N",
         quote=True,
+    )
+    robots_content = (
+        "noindex, follow"
+        if noindex
+        else "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     )
 
     if json_ld is not None:
@@ -171,12 +181,12 @@ def render_head(
   <meta name="description" content="{esc_desc}">
   <meta name="keywords" content="{esc_keywords}">
   <meta name="author" content="Asabiyyah Technologies Ltd">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#0A192F">
+  <meta name="robots" content="{robots_content}">
+  <meta name="theme-color" content="#0D1B3E">
   <meta name="geo.region" content="NG-JI">
   <meta name="geo.placename" content="Babura, Jigawa State, Nigeria">
   <link rel="canonical" href="{full_url}">
-  <link rel="alternate" type="text/plain" href="{base_url}/llms.txt" title="LLMs.txt — AI-Readable Corporate Summary">
+  <link rel="alternate" type="text/plain" href="{base_url}/llms.txt" title="LLMs.txt: AI-Readable Corporate Summary">
 
   <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
   <meta property="og:type" content="website">
@@ -189,7 +199,7 @@ def render_head(
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="Asabiyyah Technologies Ltd — Building Technology That Matters">
+  <meta property="og:image:alt" content="Asabiyyah Technologies Ltd: Building Technology That Matters">
   <meta property="og:site_name" content="Asabiyyah Technologies Ltd">
 
   <!-- Twitter -->
@@ -198,14 +208,15 @@ def render_head(
   <meta name="twitter:title" content="{esc_title}">
   <meta name="twitter:description" content="{esc_desc}">
   <meta name="twitter:image" content="{og_image}">
-  <meta name="twitter:image:alt" content="Asabiyyah Technologies Ltd — Building Technology That Matters">
+  <meta name="twitter:image:alt" content="Asabiyyah Technologies Ltd: Building Technology That Matters">
 
   <!-- Refined Brand Favicons -->
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/asabiyyah-mark-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/asabiyyah-mark-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
 
-  <!-- Typography: Plus Jakarta Sans & Inter -->
+  <!-- Resource Hints & Typography: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -217,9 +228,14 @@ def render_head(
       theme: {{
         extend: {{
           colors: {{
+            asbSurface: {{
+              base: '#FFFFFF',
+              soft: '#F7F8FA',
+              warm: '#FAFAF7',
+            }},
             asbNavy: {{
               950: '#071324',
-              900: '#0A192F',
+              900: '#0D1B3E',
               800: '#0D2B4E',
               700: '#1B2A4A',
               600: '#2C3E5F',
@@ -236,7 +252,7 @@ def render_head(
           }},
           fontFamily: {{
             sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-            display: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           }},
         }}
@@ -246,9 +262,12 @@ def render_head(
 
   <style>
     :root {{
-      --asb-navy: #0D2B4E;
-      --asb-navy-dark: #0A192F;
-      --asb-gold: #C8960C;
+      --asb-surface-base: #FFFFFF;
+      --asb-surface-soft: #F7F8FA;
+      --asb-surface-warm: #FAFAF7;
+      --asb-navy: #1B2A4A;
+      --asb-navy-dark: #0D1B3E;
+      --asb-gold: #C8A951;
     }}
     body {{
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -258,7 +277,7 @@ def render_head(
       -webkit-font-smoothing: antialiased;
     }}
     .font-display {{
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     }}
     .font-mono {{
       font-family: 'JetBrains Mono', monospace;
@@ -269,7 +288,7 @@ def render_head(
       height: 8px;
     }}
     ::-webkit-scrollbar-track {{
-      background: #F1F5F9;
+      background: #F7F8FA;
     }}
     ::-webkit-scrollbar-thumb {{
       background: #CBD5E1;

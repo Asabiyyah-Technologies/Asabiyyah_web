@@ -24,8 +24,8 @@ def render_engineering_page(company_data, faqs_data=None):
         extra_nodes.append(faq_schema)
 
     head_html = render_head(
-        title="Engineering Architecture & Specifications | Asabiyyah Technologies Ltd",
-        description="System architecture specs for Asabiyyah Technologies Ltd: offline-first SQLite sync, grounded AI uncertainty abstention, and double-entry SQL schemas.",
+        title="System Architecture & Offline Sync | Asabiyyah Technologies",
+        description="Explore Asabiyyah's offline-first SQLite-to-PostgreSQL sync, grounded AI uncertainty abstention, double-entry ledger SQL, and ClassGPT-N edge inference.",
         canonical_path="/engineering",
         page_type="TechArticle",
         extra_graph_nodes=extra_nodes
@@ -53,7 +53,7 @@ def render_engineering_page(company_data, faqs_data=None):
             System Architecture Specifications
           </h1>
           <p class="text-lg text-slate-600 leading-relaxed" data-speakable="true">
-            A transparent examination of the offline-first synchronization protocols, deterministic AI safety guardrails, and double-entry relational schemas engineered by Asabiyyah Technologies Ltd.
+            Asabiyyah builds offline-first systems that persist writes locally in SQLite inside ACID transactions and synchronize idempotently to cloud PostgreSQL servers once connectivity returns. Our intelligence pipelines bind language models to deterministic retrieval, cryptographic prompt nonces, and strict double-entry database invariants.
           </p>
         </div>
       </div>
@@ -298,8 +298,44 @@ $$ LANGUAGE plpgsql;</code></pre>
       </div>
     </section>
 
+    <!-- ARCHITECTURE PILLAR 4: OFFLINE MULTILINGUAL AI TUTORING (ClassGPT-N) -->
+    <section id="classgpt" class="scroll-mt-24 py-20 bg-slate-50/60 border-b border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <span class="text-xs font-bold text-[#C8960C] uppercase tracking-wider block mb-2">Architectural Blueprint 04</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A192F] font-display mb-4">
+            Offline Multilingual Edge AI Tutoring (ClassGPT-N)
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed" data-speakable="true">
+            ClassGPT-N is a demonstrated research prototype designed to run curriculum-grounded tutoring entirely on local classroom hardware without continuous broadband or cloud GPU costs. It combines 4-bit quantized local Qwen 2.5B inference with N-ATLAS Hausa speech recognition and Nigerian syllabus retrieval indices.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <h3 class="text-base font-bold text-[#0A192F] font-display mb-2">Quantized Local Inference</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Executes 4-bit quantized Qwen 2.5B language models directly on standard edge workstations, eliminating cloud API latency and recurring data tariffs in underserved schools.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <h3 class="text-base font-bold text-[#0A192F] font-display mb-2">N-ATLAS Hausa Voice Input</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Integrates acoustic speech-to-text recognition for Hausa alongside English text queries so primary and secondary students can ask questions orally in familiar language.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <h3 class="text-base font-bold text-[#0A192F] font-display mb-2">Syllabus-Bound RAG</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Anchors step-by-step Socratic tutoring outputs strictly to indexed national curriculum materials while abstaining on out-of-scope factual claims.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- FULL TECHNOLOGY STACK INVENTORY -->
-    <section class="py-20 bg-slate-50/60 border-b border-slate-100">
+    <section class="py-20 bg-white border-b border-slate-100">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl mb-12">
           <span class="text-xs font-bold text-[#C8960C] uppercase tracking-wider block mb-2">Tooling &amp; Infrastructure</span>

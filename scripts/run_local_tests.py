@@ -105,7 +105,7 @@ def run_tests():
 
     # TEST 3: Verification of dist output directory & core configuration files
     core_files = [
-        "index.html", "sitemap.xml", "robots.txt", "_headers", "_redirects",
+        "index.html", "404.html", "sitemap.xml", "robots.txt", "_headers", "_redirects",
         "llms.txt", "llms-full.txt",
         "assets/brand/asabiyyah-mark.png", "assets/brand/asabiyyah-mark-32.png",
         "assets/brand/asabiyyah-mark-192.png", "assets/brand/apple-touch-icon.png",
@@ -189,8 +189,16 @@ def run_tests():
             seo_errors.append(f"{path}: Missing llms.txt alternate link")
         if 'data-speakable="true"' not in content:
             seo_errors.append(f"{path}: Missing data-speakable content markers")
+        if 'noindex' in content.lower():
+            seo_errors.append(f"{path}: Unexpected noindex directive on live route")
+        if '<section id="faq"' in content and '<details' in content:
+            seo_errors.append(f"{path}: FAQ section should use always-visible markup, not collapsed <details>")
+    with open(os.path.join(DIST_DIR, "404.html"), "r", encoding="utf-8") as f:
+        err404 = f.read()
+    if 'content="noindex, follow"' not in err404:
+        seo_errors.append("404.html: Missing noindex, follow directive")
     record_test("SEO, AEO, OpenGraph & Twitter Card Metadata", len(seo_errors) == 0,
-                "All 7 pages contain complete titles, descriptions, canonicals, OG, Twitter, llms.txt, and speakable markup." if not seo_errors else str(seo_errors))
+                "All 7 routes indexable with concise titles, descriptions, canonicals, OG, Twitter, llms.txt, visible FAQs, and 404 noindex." if not seo_errors else str(seo_errors))
 
     # TEST 8: Schema.org @graph JSON-LD Structured Data
     json_ld_errors = []
@@ -208,10 +216,25 @@ def run_tests():
                     if not isinstance(graph, list):
                         json_ld_errors.append(f"{path}: Expected @graph array in JSON-LD")
                         continue
-                    types_present = {node.get("@type") for node in graph if isinstance(node, dict)}
-                    corp_nodes = [n for n in graph if isinstance(n, dict) and n.get("@type") == "Corporation"]
-                    if not corp_nodes or corp_nodes[0].get("identifier") != "RC 9918400":
-                        json_ld_errors.append(f"{path}: Missing/incorrect Corporation RC 9918400 node")
+                    types_present = set()
+                    corp_nodes = []
+                    for node in graph:
+                        if isinstance(node, dict):
+                            t = node.get("@type")
+                            t_list = t if isinstance(t, list) else ([t] if t else [])
+                            types_present.update(t_list)
+                            if "Organization" in t_list and "Corporation" in t_list:
+                                corp_nodes.append(node)
+                    if not corp_nodes:
+                        json_ld_errors.append(f"{path}: Missing Organization + Corporation node")
+                    else:
+                        org = corp_nodes[0]
+                        if org.get("identifier") != "RC 9918400":
+                            json_ld_errors.append(f"{path}: Incorrect CAC RC identifier in JSON-LD")
+                        if org.get("email") != "info@asabiyyah.com" or org.get("telephone") != "+234 806 475 3943":
+                            json_ld_errors.append(f"{path}: Missing top-level email/telephone on Organization node")
+                        if org.get("address", {}).get("streetAddress") != "2, Kunya-B Mutum Road":
+                            json_ld_errors.append(f"{path}: streetAddress mismatch ({org.get('address', {}).get('streetAddress')})")
                     if "WebSite" not in types_present:
                         json_ld_errors.append(f"{path}: Missing WebSite node")
                     webpage_nodes = [n for n in graph if isinstance(n, dict) and n.get("@type") in ("WebPage", "AboutPage", "CollectionPage", "ContactPage", "TechArticle")]
@@ -219,16 +242,21 @@ def run_tests():
                         json_ld_errors.append(f"{path}: Missing WebPage node with speakable spec")
                     if path != "/" and "BreadcrumbList" not in types_present:
                         json_ld_errors.append(f"{path}: Missing BreadcrumbList node")
-                    if path in ("/", "/about/", "/services/", "/products/", "/engineering/") and "FAQPage" not in types_present:
+                    if path in ("/", "/about/", "/services/", "/products/", "/engineering/", "/contact/") and "FAQPage" not in types_present:
                         json_ld_errors.append(f"{path}: Missing FAQPage node")
                     if path == "/services/" and "OfferCatalog" not in types_present:
                         json_ld_errors.append(f"{path}: Missing OfferCatalog Service node")
                     if path in ("/", "/products/") and "SoftwareApplication" not in types_present:
                         json_ld_errors.append(f"{path}: Missing SoftwareApplication node")
+                    if path == "/products/":
+                        cats = {n.get("applicationCategory") for n in graph if isinstance(n, dict) and n.get("@type") == "SoftwareApplication"}
+                        expected_cats = {"BusinessApplication", "SecurityApplication", "EducationalApplication"}
+                        if cats != expected_cats:
+                            json_ld_errors.append(f"/products/: SoftwareApplication categories mismatch ({cats})")
                 except json.JSONDecodeError as je:
                     json_ld_errors.append(f"{path}: Malformed JSON-LD ({str(je)})")
-    record_test("Schema.org @graph (Corporation, WebPage Speakable, FAQ, Breadcrumb, Service, SoftwareApp)", len(json_ld_errors) == 0,
-                "Valid linked @graph JSON-LD parsed across all 7 routes with RC 9918400." if not json_ld_errors else str(json_ld_errors))
+    record_test("Schema.org @graph (Organization+Corporation, Speakable, FAQ, Breadcrumb, Service, SoftwareApp)", len(json_ld_errors) == 0,
+                "Valid linked @graph JSON-LD parsed across all 7 routes with complete Organization, FAQPage, and SoftwareApplication metadata." if not json_ld_errors else str(json_ld_errors))
 
     # TEST 9: Asset Availability & Status
     asset_errors = []
@@ -275,15 +303,15 @@ def run_tests():
     record_test("Contact Form Architecture & Anti-Bot Traps", len(form_errors) == 0,
                 "Contact form includes honeypot, velocity timer, client validation, and submit handler." if not form_errors else str(form_errors))
 
-    # TEST 12: Statutory Disclaimers Enforcement (Dila Non-Bank Status)
+    # TEST 12: Statutory Disclaimers Enforcement (Dila Non-Bank / Non-PSP / Non-Lender Status)
     disclaimer_errors = []
-    disclaimer_keywords = ["strictly as a pure software infrastructure platform", "NOT take custody", "operate as a bank"]
+    disclaimer_keywords = ["non-custodial software", "not a licensed bank", "payment service provider (psp)", "lender"]
     for path in ["/", "/products/", "/legal/"]:
         content = page_contents.get(path, "")
         for kw in disclaimer_keywords:
             if kw.lower() not in content.lower():
                 disclaimer_errors.append(f"{path}: missing mandatory phrase '{kw}'")
-    record_test("Mandatory Non-Bank & Pure Software Regulatory Disclaimers", len(disclaimer_errors) == 0,
+    record_test("Mandatory Non-Bank, Non-PSP & Non-Lender Software Disclaimers", len(disclaimer_errors) == 0,
                 "Prominently displayed across Home, Products, Legal, and Institutional Footer." if not disclaimer_errors else str(disclaimer_errors))
 
     # TEST 13: Edge Security Headers Configuration (_headers)
@@ -335,19 +363,23 @@ def run_tests():
     record_test("XML Sitemap, AI-Ready Robots.txt & Dila Pilot Redirects", len(sitemap_errors) == 0,
                 "All 7 routes indexed, AI bots permitted, and Dila pilot redirects configured." if not sitemap_errors else str(sitemap_errors))
 
-    # TEST 15: Refined Logo Integrity & Dila Pilot Portal Redirection Verification
+    # TEST 15: Refined Logo Fidelity, Copy Hygiene, Anchor Completeness & Dila Pilot Redirection
     brand_pilot_errors = []
     for path, content in page_contents.items():
-        if "headerGrad" in content or "headerGold" in content or "abumusab.dev" in content:
-            brand_pilot_errors.append(f"{path}: Stale gradient SVG or non-Asabiyyah domain detected")
+        if "headerGrad" in content or "headerGold" in content or "abumusab.dev" in content or "Asabiyyah Financial Technology" in content:
+            brand_pilot_errors.append(f"{path}: Stale gradient SVG or forbidden naming detected")
+        if "\u2014" in content:
+            brand_pilot_errors.append(f"{path}: Em-dash detected in rendered HTML copy")
         if "/assets/brand/asabiyyah-mark.png" not in content:
             brand_pilot_errors.append(f"{path}: Missing refined original brand mark (/assets/brand/asabiyyah-mark.png)")
     for pilot_path in ["/", "/products/", "/contact/"]:
         p_html = page_contents.get(pilot_path, "")
         if "https://dila-pilot.asabiyyah.com" not in p_html:
             brand_pilot_errors.append(f"{pilot_path}: Missing https://dila-pilot.asabiyyah.com link")
-    record_test("Original Brand Logo Fidelity & Dila Pilot Redirect Integration", len(brand_pilot_errors) == 0,
-                "Refined original logo active across all pages and all pilot requests target https://dila-pilot.asabiyyah.com." if not brand_pilot_errors else str(brand_pilot_errors))
+    if 'id="classgpt"' not in page_contents.get("/engineering/", ""):
+        brand_pilot_errors.append("/engineering/: Missing id='classgpt' anchor target for ClassGPT-N")
+    record_test("Original Brand Logo Fidelity, Copy Hygiene, Anchors & Dila Pilot Redirects", len(brand_pilot_errors) == 0,
+                "Refined logo active, 0 em-dashes, valid #classgpt anchor, and all pilot requests target https://dila-pilot.asabiyyah.com." if not brand_pilot_errors else str(brand_pilot_errors))
 
     # Shutdown server
     server.shutdown()

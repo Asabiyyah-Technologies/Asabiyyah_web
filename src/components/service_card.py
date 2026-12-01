@@ -70,10 +70,10 @@ def render_service_card(service, detailed=False):
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pt-8">
             <!-- Problems Solved -->
             <div class="bg-rose-50/40 rounded-xl p-6 border border-rose-100/70">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-rose-900 mb-4 flex items-center gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-rose-900 mb-4 flex items-center gap-2">
                 <svg class="w-4 h-4 text-rose-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                 Challenges Addressed
-              </h4>
+              </h3>
               <ul class="space-y-3">
                 {problems_list}
               </ul>
@@ -81,10 +81,10 @@ def render_service_card(service, detailed=False):
 
             <!-- Deliverables -->
             <div class="bg-emerald-50/40 rounded-xl p-6 border border-emerald-100/70">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-4 flex items-center gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-4 flex items-center gap-2">
                 <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                 Engineered Deliverables
-              </h4>
+              </h3>
               <ul class="space-y-3">
                 {deliverables_list}
               </ul>
@@ -93,10 +93,10 @@ def render_service_card(service, detailed=False):
             <!-- Ideal Clients & Tech Stack -->
             <div class="bg-slate-50 rounded-xl p-6 border border-slate-200/80 flex flex-col justify-between">
               <div>
-                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-800 mb-3 flex items-center gap-2">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 mb-3 flex items-center gap-2">
                   <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
                   Target Client Profile
-                </h4>
+                </h3>
                 <ul class="space-y-2 mb-6">
                   {clients_list}
                 </ul>

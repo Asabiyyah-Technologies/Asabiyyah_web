@@ -38,7 +38,7 @@ def render_product_card(product, featured=False):
     if product.get("regulatory_disclaimer"):
         disclaimer_html = f"""
         <div class="mt-6">
-          {render_disclaimer_box("regulatory", "Regulatory Position — Pure Software Infrastructure", product['regulatory_disclaimer'])}
+          {render_disclaimer_box("regulatory", "Regulatory Position: Non-Custodial Software Infrastructure", product['regulatory_disclaimer'])}
         </div>
         """
     elif product.get("id") == "classgpt-n":

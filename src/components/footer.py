@@ -1,12 +1,14 @@
 """
 Footer Component
-Renders the comprehensive institutional footer with statutory CAC profile, sitemap, contact channels, and legal policies.
+Renders the comprehensive institutional footer with statutory CAC profile, sitemap,
+non-custodial disclaimers, and accessible sequential heading hierarchy.
 """
 
 def render_footer(company_data=None):
     return """
     <!-- Global Institutional Footer -->
     <footer class="bg-[#0A192F] text-slate-300 border-t border-slate-800 pt-16 pb-12 transition-colors">
+      <h2 class="sr-only">Site Footer Navigation and Statutory Disclosures</h2>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 pb-14 border-b border-slate-800">
           
@@ -19,19 +21,19 @@ def render_footer(company_data=None):
               <div>
                 <span class="font-extrabold text-lg text-white tracking-[0.18em] block font-display leading-tight">ASABIYYAH</span>
                 <span class="text-[10px] tracking-[0.22em] font-bold uppercase block mt-0.5">
-                  <span class="text-[#C8960C]">TECHNOLOGIES</span> <span class="text-slate-200">LTD</span>
+                  <span class="text-[#C8A951]">TECHNOLOGIES</span> <span class="text-slate-200">LTD</span>
                 </span>
               </div>
             </div>
             
             <p class="text-sm text-slate-400 max-w-sm mb-6 leading-relaxed">
-              An African technology company engineering high-integrity software, intelligent systems, and resilient digital infrastructure for enterprises, institutions, and communities.
+              An African technology company engineering high-integrity software, applied artificial intelligence systems, process automation, data analytics, and offline-first digital infrastructure.
             </p>
 
             <div class="flex items-center gap-2 mb-4">
-              <span class="h-px w-8 bg-[#C8960C]"></span>
-              <span class="w-1.5 h-1.5 bg-[#C8960C] rotate-45"></span>
-              <span class="text-xs font-semibold tracking-wider uppercase text-[#C8960C]">Building Technology That Matters.</span>
+              <span class="h-px w-8 bg-[#C8A951]"></span>
+              <span class="w-1.5 h-1.5 bg-[#C8A951] rotate-45"></span>
+              <span class="text-xs font-semibold tracking-wider uppercase text-[#C8A951]">Building Technology That Matters.</span>
             </div>
 
             <!-- Statutory CAC Registration Callout -->
@@ -39,25 +41,25 @@ def render_footer(company_data=None):
               <div class="font-bold text-slate-200">FEDERAL REPUBLIC OF NIGERIA</div>
               <div>CAMA 2020 Registration No: <span class="font-mono text-[#C8A951] font-semibold">RC 9918400</span></div>
               <div>Tax Identification Number (TIN): <span class="font-mono text-slate-300">2621713612761</span></div>
-              <div>Authorized Share Capital: <span class="text-slate-300">₦5,000,000.00 (Fully Issued)</span></div>
+              <div>Authorized Share Capital: <span class="text-slate-300">₦5,000,000.00 (Active Status)</span></div>
             </div>
           </div>
 
           <!-- Column 2: Commercial Services -->
           <div>
-            <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Commercial Practices</h4>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Commercial Practices</h3>
             <ul class="space-y-2.5 text-sm">
-              <li><a href="/services#custom-software" class="text-slate-400 hover:text-white transition-colors">Custom Enterprise Software</a></li>
-              <li><a href="/services#applied-ai" class="text-slate-400 hover:text-white transition-colors">Applied AI & Intelligent Systems</a></li>
-              <li><a href="/services#process-automation" class="text-slate-400 hover:text-white transition-colors">Process Automation & Ledgers</a></li>
-              <li><a href="/services#digital-infrastructure" class="text-slate-400 hover:text-white transition-colors">Resilient Digital Infrastructure</a></li>
+              <li><a href="/services#custom-software" class="text-slate-400 hover:text-white transition-colors">Custom Software Engineering</a></li>
+              <li><a href="/services#applied-ai" class="text-slate-400 hover:text-white transition-colors">Applied AI &amp; Intelligent Systems</a></li>
+              <li><a href="/services#process-automation" class="text-slate-400 hover:text-white transition-colors">Process Automation &amp; Ledgers</a></li>
+              <li><a href="/services#digital-infrastructure" class="text-slate-400 hover:text-white transition-colors">Data Engineering &amp; Analytics</a></li>
               <li><a href="/engineering" class="text-slate-400 hover:text-white transition-colors">Offline-First Architecture</a></li>
             </ul>
           </div>
 
           <!-- Column 3: Products & Initiatives -->
           <div>
-            <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Products & Projects</h4>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Products &amp; Projects</h3>
             <ul class="space-y-2.5 text-sm">
               <li><a href="/products#dila" class="text-slate-400 hover:text-white transition-colors flex items-center justify-between">Dila Platform <span class="text-[10px] bg-amber-950/80 text-amber-300 border border-amber-800 px-1.5 py-0.5 rounded">Pilot</span></a></li>
               <li><a href="https://dila-pilot.asabiyyah.com" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-200 transition-colors flex items-center gap-1.5 font-medium"><span>Dila Pilot Portal</span><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a></li>
@@ -69,19 +71,19 @@ def render_footer(company_data=None):
 
           <!-- Column 4: Contact & Operations -->
           <div>
-            <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Registered Office</h4>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Registered Office</h3>
             <div class="text-sm text-slate-400 space-y-2.5">
               <p class="leading-relaxed">
-                2, Kunya - B Mutum Road,<br>
+                2, Kunya-B Mutum Road,<br>
                 Babura Town, Jigawa State,<br>
-                Nigeria — 732104
+                Nigeria (732104)
               </p>
               <div class="pt-2 border-t border-slate-800">
                 <a href="mailto:info@asabiyyah.com" class="block text-slate-300 hover:text-[#C8A951] font-mono text-xs transition-colors">info@asabiyyah.com</a>
                 <a href="tel:+2348064753943" class="block text-slate-300 hover:text-[#C8A951] font-mono text-xs transition-colors mt-1">+234 806 475 3943</a>
               </div>
               <div class="pt-2">
-                <span class="inline-block px-2.5 py-1 rounded bg-slate-800/80 text-[11px] text-slate-300 font-medium">Mon–Fri: 08:00–17:00 WAT</span>
+                <span class="inline-block px-2.5 py-1 rounded bg-slate-800/80 text-[11px] text-slate-300 font-medium">Mon to Fri: 08:00 to 17:00 WAT</span>
               </div>
             </div>
           </div>
@@ -89,7 +91,7 @@ def render_footer(company_data=None):
 
         <!-- Institutional Disclaimer Banner -->
         <div class="py-6 border-b border-slate-800/80 text-[11px] text-slate-400 leading-relaxed">
-          <span class="font-bold text-slate-300">Regulatory Disclaimer:</span> Asabiyyah Technologies Ltd is a technology and software engineering enterprise. Dila operates strictly as a pure software infrastructure platform providing double-entry ledger automation and record-keeping for independent group organizers and registered cooperatives. Dila does NOT take custody of client funds, issue loans, or operate as a bank. All financial transactions route directly through Central Bank of Nigeria (CBN)-licensed commercial banks and regulated payment service providers.
+          <span class="font-bold text-slate-300">Regulatory Disclaimer:</span> Asabiyyah Technologies Ltd is a technology and software engineering enterprise. Dila operates strictly as a non-custodial software infrastructure tool providing offline-first, English and Hausa double-entry ledger automation for independent group organizers and registered cooperatives. Dila is NOT a licensed bank, payment service provider (PSP), lender, or deposit-taking institution. All financial transactions route directly through Central Bank of Nigeria (CBN)-licensed commercial banks and regulated payment providers.
         </div>
 
         <!-- Bottom Copyright & Policy Links -->

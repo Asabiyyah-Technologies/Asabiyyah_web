@@ -4,7 +4,7 @@
   "short_name": "Asabiyyah",
   "rc_number": "9918400",
   "tin": "2621713612761",
-  "incorporation_date": "October 7, 2026",
+  "incorporation_date": "7 October 2026",
   "act": "Companies and Allied Matters Act 2020 (CAMA 2020)",
   "company_type": "Private Company Limited by Shares",
   "status": "ACTIVE",
@@ -12,7 +12,7 @@
   "share_capital_words": "Five Million Naira",
   "ordinary_shares_count": 5000000,
   "registered_address": {
-    "street": "2, Kunya - B Mutum Road",
+    "street": "2, Kunya-B Mutum Road",
     "town": "Babura Town",
     "state": "Jigawa State",
     "country": "Nigeria",
@@ -28,15 +28,15 @@
     "email": "info@asabiyyah.com",
     "phone": "+234 806 475 3943",
     "website": "www.asabiyyah.com",
-    "hours": "Monday – Friday: 08:00 – 17:00 WAT",
+    "hours": "Monday to Friday: 08:00 to 17:00 WAT",
     "sla": "Inquiries reviewed within 24 business hours"
   },
   "tagline": "Building Technology That Matters.",
   "mission": "To engineer practical, resilient, and high-integrity software, applied artificial intelligence systems, and digital platforms that solve complex operational bottlenecks for businesses, institutions, and communities.",
-  "vision": "To become Africa's premier technology house and digital infrastructure partner — recognized globally for engineering resilient, culturally attuned, offline-first, and ethical digital systems.",
+  "vision": "To become Africa's premier technology house and digital infrastructure partner, recognized globally for engineering resilient, culturally attuned, offline-first, and ethical digital systems.",
   "philosophy": {
     "concept": "'Asabiyyah (عصبية)",
-    "scholar": "Ibn Khaldun (1332–1406)",
+    "scholar": "Ibn Khaldun (1332 to 1406)",
     "meaning": "Social cohesion, collective solidarity, mutual responsibility, and shared communal resolve.",
     "tenet": "Technology should reinforce, rather than disrupt or exploit, natural human trust. We build systems that are code-enforced, mathematically balanced, and transparent by design."
   },

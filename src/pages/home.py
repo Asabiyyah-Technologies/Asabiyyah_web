@@ -37,11 +37,13 @@ def render_home_page(company_data, services_data, products_data, team_data, faqs
         },
         {
             "@type": "SoftwareApplication",
-            "name": "Dila — Community Savings & Cooperative Platform",
+            "name": "Dila: Community Savings & Adashe Ledger",
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Android, iOS, Web",
+            "inLanguage": ["en", "ha"],
+            "softwareVersion": "Closed-Cohort Alpha Pilot",
             "url": "https://dila-pilot.asabiyyah.com",
-            "description": "Pure non-custodial double-entry accounting and rotation scheduling software for African Adashe and cooperative savings groups.",
+            "description": "Offline-first, English and Hausa non-custodial double-entry ledger software tool for rotating community savings (Adashe, Esusu, Ajo) and cooperatives.",
             "creator": {"@id": f"{base_url}/#organization"}
         }
     ]
@@ -51,8 +53,8 @@ def render_home_page(company_data, services_data, products_data, team_data, faqs
 
     # Head & SEO / AEO
     head_html = render_head(
-        title="Asabiyyah Technologies Ltd | Custom Software, Applied AI & Offline Infrastructure",
-        description="Asabiyyah Technologies Ltd (RC 9918400) builds custom enterprise software, grounded applied AI, double-entry ledgers, and offline-first infrastructure in Africa.",
+        title="Asabiyyah Technologies Ltd | Software, AI & Offline Systems",
+        description="Asabiyyah Technologies Ltd (RC 9918400) builds custom software, applied AI, process automation, data analytics, and offline-first systems in Nigeria.",
         canonical_path="/",
         page_type="WebPage",
         extra_graph_nodes=extra_nodes
@@ -242,8 +244,8 @@ def render_home_page(company_data, services_data, products_data, team_data, faqs
             <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0A192F] font-display tracking-tight">
               Commercial Engineering Practices
             </h2>
-            <p class="text-sm text-slate-600 max-w-xl mt-2">
-              Four focused practices engineering enterprise software, intelligent systems, and scalable digital infrastructure.
+            <p class="text-sm text-slate-600 max-w-2xl mt-2" data-speakable="true">
+              Four focused practices delivering six integrated core capabilities: Custom Software Engineering, AI and Intelligent Systems, Business Process Automation, Data Engineering and Analytics, Digital Infrastructure, and Offline-First Multilingual Technology.
             </p>
           </div>
           <div class="mt-4 md:mt-0">
@@ -252,6 +254,16 @@ def render_home_page(company_data, services_data, products_data, team_data, faqs
               <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </a>
           </div>
+        </div>
+
+        <!-- 6 Core Capabilities Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-10">
+          <div class="bg-white rounded-xl border border-slate-200 px-3.5 py-3 text-xs font-semibold text-[#0D1B3E]">Custom Software Engineering</div>
+          <div class="bg-white rounded-xl border border-slate-200 px-3.5 py-3 text-xs font-semibold text-[#0D1B3E]">AI &amp; Intelligent Systems</div>
+          <div class="bg-white rounded-xl border border-slate-200 px-3.5 py-3 text-xs font-semibold text-[#0D1B3E]">Business Process Automation</div>
+          <div class="bg-white rounded-xl border border-slate-200 px-3.5 py-3 text-xs font-semibold text-[#0D1B3E]">Data Engineering &amp; Analytics</div>
+          <div class="bg-white rounded-xl border border-slate-200 px-3.5 py-3 text-xs font-semibold text-[#0D1B3E]">Digital Infrastructure</div>
+          <div class="bg-white rounded-xl border border-slate-200 px-3.5 py-3 text-xs font-semibold text-[#0D1B3E]">Offline-First &amp; Multilingual Tech</div>
         </div>
 
         <!-- 4 Practices Grid -->
@@ -294,13 +306,13 @@ def render_home_page(company_data, services_data, products_data, team_data, faqs
                   <img src="/assets/products/dila/dila_primary_asabiyyah.svg" alt="Dila Brandmark" class="h-9 w-auto">
                 </div>
                 <h3 class="text-2xl sm:text-3xl font-extrabold text-[#0A192F] font-display mb-2">
-                  Dila — Community Savings &amp; Cooperative Operating System
+                  Dila: Community Savings &amp; Adashe Ledger
                 </h3>
                 <p class="text-base font-semibold text-[#0D2B4E] mb-3">
-                  The Operating System for African Community Finance.
+                  Offline-First, English &amp; Hausa Software for Community Finance.
                 </p>
-                <p class="text-sm text-slate-600 leading-relaxed mb-6">
-                  Over 48.8 million Nigerian adults save in informal rotating community circles (Adashe/Esusu/Ajo). Dila eliminates chaotic paper notebooks and disputes through a code-enforced double-entry ledger, algorithmic rotation schedules, and printable high-contrast QR collection bridges.
+                <p class="text-sm text-slate-600 leading-relaxed mb-6" data-speakable="true">
+                  Over 48.8 million Nigerian adults save in informal rotating community circles (Adashe, Esusu, Ajo). Dila is an offline-first, English and Hausa non-custodial ledger tool replacing chaotic paper notebooks with code-enforced double-entry accounting, deterministic payout schedules, and printable QR cash reconciliation bridges.
                 </p>
 
                 <!-- 4 Highlights -->
@@ -318,13 +330,13 @@ def render_home_page(company_data, services_data, products_data, team_data, faqs
                     <span class="text-slate-600">Local record keeping with asynchronous server sync.</span>
                   </div>
                   <div class="p-3 bg-white rounded-lg border border-slate-200 text-xs">
-                    <strong class="text-slate-900 block mb-0.5">152+ Screen UI System</strong>
-                    <span class="text-slate-600">Comprehensive design system across 20 functional modules.</span>
+                    <strong class="text-slate-900 block mb-0.5">English &amp; Hausa Interface</strong>
+                    <span class="text-slate-600">Multilingual access across 20 functional ledger modules.</span>
                   </div>
                 </div>
 
                 <!-- Regulatory Callout -->
-                {render_disclaimer_box("regulatory", "Software Infrastructure Notice", "Dila operates strictly as a pure software infrastructure platform. Dila does NOT take custody of client funds, issue loans, or operate as a bank. All financial transactions route directly through Central Bank of Nigeria (CBN)-licensed commercial banks and regulated payment service providers.")}
+                {render_disclaimer_box("regulatory", "Non-Custodial Software Notice", "Dila is a strictly non-custodial software infrastructure tool. Dila is NOT a licensed bank, payment service provider (PSP), lender, or deposit-taking institution. All financial transactions route directly through Central Bank of Nigeria (CBN)-licensed commercial banks and regulated payment providers.")}
 
                 <div class="mt-6 flex flex-wrap items-center gap-4">
                   <a href="/products#dila" class="inline-flex items-center px-5 py-2.5 text-sm font-semibold text-white bg-[#0D2B4E] hover:bg-[#0A192F] rounded-lg shadow-sm transition-all">

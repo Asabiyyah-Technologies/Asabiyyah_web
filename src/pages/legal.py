@@ -16,7 +16,7 @@ def render_legal_page(company_data):
     breadcrumbs_html = render_breadcrumbs(breadcrumb_items)
 
     head_html = render_head(
-        title="Legal Disclosures, NDPR Privacy & Disclaimers | Asabiyyah Technologies Ltd",
+        title="Legal, CAC Registry & NDPR Privacy | Asabiyyah Technologies",
         description="Official CAC RC 9918400 registration records, Nigeria Data Protection Act (NDPA/NDPR) privacy commitments, and Dila non-custodial software disclaimers.",
         canonical_path="/legal",
         page_type="WebPage",
@@ -84,9 +84,9 @@ def render_legal_page(company_data):
               <div><strong>Statutory Name:</strong> ASABIYYAH TECHNOLOGIES LTD</div>
               <div><strong>CAC Registration (RC):</strong> 9918400</div>
               <div><strong>Tax Identification Number (TIN):</strong> 2621713612761</div>
-              <div><strong>Date of Incorporation:</strong> October 7, 2026</div>
+              <div><strong>Date of Incorporation:</strong> 7 October 2026</div>
               <div><strong>Authorized Capital:</strong> ₦5,000,000.00 (5,000,000 Ordinary Shares of ₦1.00 each)</div>
-              <div><strong>Registered Office:</strong> 2, Kunya - B Mutum Road, Babura Town, Jigawa State — 732104</div>
+              <div><strong>Registered Office:</strong> 2, Kunya-B Mutum Road, Babura Town, Jigawa State, Nigeria (732104)</div>
             </div>
             <p>
               The company operates under a strict corporate governance framework with equal co-founders holding registered Persons with Significant Control (PSC) status. All commercial engagements are governed by formal contracts executed under Nigerian law.
@@ -107,7 +107,7 @@ def render_legal_page(company_data):
 
           <div class="prose text-slate-600 text-sm sm:text-base leading-relaxed space-y-4">
             <p data-speakable="true">
-              Asabiyyah Technologies Ltd is an enterprise software engineering company. The company is <strong>NOT</strong> a bank, microfinance institution, deposit-taking entity, payment service provider, or custodial wallet operator.
+              Asabiyyah Technologies Ltd is an enterprise software engineering company. Neither the company nor Dila is a licensed bank, microfinance institution, payment service provider (PSP), lender, deposit-taking entity, or custodial wallet operator.
             </p>
             <p>
               Specifically regarding the <strong>Dila platform (and Asabiyyah Adashe)</strong>:

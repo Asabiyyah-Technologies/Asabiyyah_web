@@ -5,8 +5,8 @@ Renders standardized, accessible regulatory and status callouts.
 
 def render_disclaimer_box(disclaimer_type="regulatory", title=None, content=None):
     if disclaimer_type == "regulatory":
-        t = title or "Important Regulatory Notice — Non-Custodial Software Layer"
-        c = content or "Asabiyyah Technologies Ltd operates strictly as a technology engineering enterprise. Dila is a software infrastructure platform providing double-entry ledger automation and record-keeping for independent group organizers and registered cooperatives. Dila does NOT take custody of client deposits, issue loans, or operate as a bank. All financial transactions route directly through Central Bank of Nigeria (CBN)-licensed commercial banks and regulated payment service providers."
+        t = title or "Important Regulatory Notice: Non-Custodial Software Tool"
+        c = content or "Asabiyyah Technologies Ltd operates strictly as a technology and software engineering enterprise. Dila is a non-custodial software infrastructure tool providing offline-first, English and Hausa double-entry ledger automation for independent group organizers and registered cooperatives. Dila is NOT a licensed bank, payment service provider (PSP), lender, or deposit-taking institution. All financial transactions route directly through Central Bank of Nigeria (CBN)-licensed commercial banks and regulated payment providers."
         return f"""
         <div class="rounded-xl border border-amber-300/80 bg-amber-50/70 p-5 text-amber-950 text-sm leading-relaxed" role="note" aria-label="Regulatory Notice">
           <div class="flex items-start gap-3">

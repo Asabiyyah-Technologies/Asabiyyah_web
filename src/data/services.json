@@ -78,26 +78,26 @@
   {
     "id": "digital-infrastructure",
     "slug": "digital-infrastructure",
-    "title": "Data Engineering & Resilient Infrastructure",
-    "tagline": "Digital Systems Engineered to Thrive in Erratic Network Environments",
-    "description": "We design, deploy, and maintain high-availability database systems, containerized cloud infrastructure, and offline-first edge synchronization networks built to withstand harsh connectivity constraints.",
+    "title": "Data Engineering, Analytics & Digital Infrastructure",
+    "tagline": "Operational Analytics, Data Pipelines & Offline-First Infrastructure",
+    "description": "We design, deploy, and maintain structured data engineering pipelines, verifiable reporting analytics, containerized cloud infrastructure, and offline-first multilingual edge synchronization networks built for erratic connectivity environments.",
     "icon": "database",
     "problems_solved": [
       "Complete software failure when cellular data networks drop in rural or congested hubs.",
-      "Cloud infrastructure misconfigurations, vulnerable open ports, and unencrypted traffic.",
-      "Degraded application performance and slow query bottlenecks as datasets scale."
+      "Fragmented institutional records that block accurate operational reporting and data analytics.",
+      "Cloud infrastructure misconfigurations, vulnerable open ports, and unencrypted traffic."
     ],
     "deliverables": [
       "Offline-First Edge Synchronization Engines (Local SQLite syncing to Cloud PostgreSQL)",
-      "Containerized Production Blueprints (Hardened Docker & Docker Compose)",
-      "Automated TLS & Reverse Proxy Architectures (Caddy with Let's Encrypt)",
+      "Structured Data Engineering Pipelines & Operational Reporting Analytics",
+      "Containerized Production Blueprints (Hardened Docker, Compose & Automated Caddy TLS)",
       "NDPR-Compliant Logging Infrastructure with Automated PII Masking"
     ],
     "ideal_clients": [
       "Commercial organizations operating branches across semi-urban and rural Nigeria",
-      "Enterprises handling sensitive customer records requiring strict NDPR compliance",
-      "Institutions deploying Computer-Based Testing (CBT) and local area networks"
+      "Enterprises needing structured data analytics and strict NDPR compliance",
+      "Institutions deploying Computer-Based Testing (CBT), local area networks, and multilingual interfaces"
     ],
-    "technologies": ["PostgreSQL 16", "SQLite 3", "Docker", "Caddy TLS", "Alembic Migrations", "PII Redaction"]
+    "technologies": ["PostgreSQL 16", "SQLite 3", "Operational Analytics", "Docker", "Caddy TLS", "PII Redaction"]
   }
 ]

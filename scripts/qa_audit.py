@@ -57,8 +57,17 @@ def run_qa_audit():
         contrast_results.append({"pair": desc, "ratio": f"{ratio:.2f}:1", "status": status})
     audit_summary["contrast"] = contrast_results
 
-    # 2. HEADING HIERARCHY & DOCUMENT STRUCTURE
-    print("\n[2] Heading Hierarchy & Structural Audit:")
+    # 2. SEQUENTIAL HEADING HIERARCHY & EM-DASH AUDIT
+    print("\n[2] Sequential Heading Hierarchy & Typography Audit:")
+    from html.parser import HTMLParser
+    class HeadingOrderParser(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.levels = []
+        def handle_starttag(self, tag, attrs):
+            if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+                self.levels.append(int(tag[1]))
+
     pages = [
         ("Home", os.path.join(DIST_DIR, "index.html")),
         ("About", os.path.join(DIST_DIR, "about", "index.html")),
@@ -69,22 +78,43 @@ def run_qa_audit():
         ("Legal", os.path.join(DIST_DIR, "legal", "index.html")),
     ]
     heading_results = []
+    em_dash_count = 0
     for name, filepath in pages:
         with open(filepath, "r", encoding="utf-8") as f:
             html = f.read()
-        h1s = re.findall(r'<h1[^>]*>(.*?)</h1>', html, re.DOTALL)
-        h2s = re.findall(r'<h2[^>]*>(.*?)</h2>', html, re.DOTALL)
-        h3s = re.findall(r'<h3[^>]*>(.*?)</h3>', html, re.DOTALL)
-        h4s = re.findall(r'<h4[^>]*>(.*?)</h4>', html, re.DOTALL)
-        single_h1 = (len(h1s) == 1)
-        has_h2 = (len(h2s) >= 1)
-        heading_ok = single_h1 and has_h2
-        print(f"  • {name:<12} | H1s: {len(h1s)} | H2s: {len(h2s)} | H3s: {len(h3s)} | H4s: {len(h4s)} -> [{'PASS' if heading_ok else 'FAIL'}]")
+        em_dash_count += html.count("\u2014")
+        hp = HeadingOrderParser()
+        hp.feed(html)
+        levels = hp.levels
+        h1_cnt = levels.count(1)
+        h2_cnt = levels.count(2)
+        h3_cnt = levels.count(3)
+        h4_cnt = levels.count(4)
+        skips = [
+            f"H{levels[i-1]}->H{levels[i]}"
+            for i in range(1, len(levels))
+            if levels[i] > levels[i-1] + 1
+        ]
+        single_h1 = (h1_cnt == 1)
+        has_h2 = (h2_cnt >= 1)
+        no_skips = (len(skips) == 0)
+        heading_ok = single_h1 and has_h2 and no_skips
+        skip_note = "" if no_skips else f" Skips={skips}"
+        print(f"  • {name:<12} | H1:{h1_cnt} H2:{h2_cnt} H3:{h3_cnt} H4:{h4_cnt} | Skips:{len(skips)} -> [{'PASS' if heading_ok else 'FAIL'}]{skip_note}")
         heading_results.append({
-            "page": name, "h1_count": len(h1s), "h2_count": len(h2s),
-            "h3_count": len(h3s), "h4_count": len(h4s), "single_h1": single_h1, "has_h2": has_h2
+            "page": name, "h1_count": h1_cnt, "h2_count": h2_cnt,
+            "h3_count": h3_cnt, "h4_count": h4_cnt,
+            "single_h1": single_h1, "has_h2": has_h2, "no_skips": no_skips
         })
+
+    for extra_file in ["404.html", "sitemap.xml", "llms.txt", "llms-full.txt"]:
+        ep = os.path.join(DIST_DIR, extra_file)
+        if os.path.exists(ep):
+            with open(ep, "r", encoding="utf-8") as f:
+                em_dash_count += f.read().count("\u2014")
+    print(f"  • Total em-dashes across dist/ HTML, XML, TXT: {em_dash_count} -> [{'PASS' if em_dash_count == 0 else 'FAIL'}]")
     audit_summary["headings"] = heading_results
+    audit_summary["em_dashes"] = em_dash_count
 
     # 3. EXTERNAL LINK SECURITY AUDIT (rel="noopener noreferrer")
     print("\n[3] External Hyperlink Security Audit (rel attribute):")
@@ -187,9 +217,10 @@ def run_qa_audit():
     audit_summary["form_labels"] = {"unlabeled_count": len(unlabeled)}
 
     print("\n" + "=" * 70)
-    all_headings_ok = all(h["single_h1"] and h["has_h2"] for h in audit_summary["headings"])
+    all_headings_ok = all(h["single_h1"] and h["has_h2"] and h["no_skips"] for h in audit_summary["headings"])
     all_ok = (
         all_headings_ok
+        and audit_summary["em_dashes"] == 0
         and audit_summary["external_links"]["secure"]
         and audit_summary["secrets"]["exposed_count"] == 0
         and audit_summary["form_labels"]["unlabeled_count"] == 0

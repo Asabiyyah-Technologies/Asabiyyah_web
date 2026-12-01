@@ -30,6 +30,7 @@ from src.pages.products import render_products_page
 from src.pages.engineering import render_engineering_page
 from src.pages.contact import render_contact_page
 from src.pages.legal import render_legal_page
+from src.pages.not_found import render_404_page
 
 
 def load_json(filename):
@@ -101,16 +102,16 @@ def generate_llms_files(company_data, services_data, products_data, team_data, f
 - **Tax Identification Number (TIN):** {company_data['tin']}
 - **Incorporation Date:** {company_data['incorporation_date']}
 - **Authorized Share Capital:** {company_data['share_capital']} ({company_data['share_capital_words']})
-- **Registered Office:** {addr['street']}, {addr['town']}, {addr['state']}, {addr['country']} — {addr['post_code']}
+- **Registered Office:** {addr['street']}, {addr['town']}, {addr['state']}, {addr['country']} ({addr['post_code']})
 - **Official Contact:** {contact['email']} | {contact['phone']} | {base_url}/
 
 ## Key Pages
-- [Home]({base_url}/): Corporate overview, philosophy, commercial practices, and product spotlights.
+- [Home]({base_url}/): Corporate overview, philosophy, six core capabilities, commercial practices, and product spotlights.
 - [About Us]({base_url}/about): Ibn Khaldun *'Asabiyyah* philosophy, CAMA 2020 corporate registry table, co-founder leadership, and regional hubs.
-- [Commercial Services]({base_url}/services): Custom enterprise software, applied AI systems, double-entry automation ledgers, and resilient infrastructure.
-- [Products & Initiatives]({base_url}/products): Dila, AMANA SHIELD, ClassGPT-N, and ResolveIQ.
-- [System Architecture]({base_url}/engineering): Offline-first SQLite synchronization, grounded AI uncertainty abstention, and double-entry SQL schemas.
-- [Contact]({base_url}/contact): Corporate project inquiry desk and Babura head office details.
+- [Commercial Services]({base_url}/services): Custom software engineering, AI and intelligent systems, business process automation, data engineering and analytics, digital infrastructure, and offline-first multilingual technology.
+- [Products & Initiatives]({base_url}/products): Dila (offline-first, English and Hausa Adashe ledger), AMANA SHIELD, ClassGPT-N, and ResolveIQ.
+- [System Architecture]({base_url}/engineering): Offline-first SQLite synchronization, grounded AI uncertainty abstention, double-entry SQL schemas, and ClassGPT-N local inference.
+- [Contact]({base_url}/contact): Corporate project inquiry desk, FAQ, and Babura head office details.
 - [Legal Disclosures]({base_url}/legal): Statutory CAC disclosures, non-custodial software disclaimers, and NDPR/NDPA privacy policy.
 
 ## Commercial Engineering Practices
@@ -118,12 +119,12 @@ def generate_llms_files(company_data, services_data, products_data, team_data, f
 
 ## Products & Initiatives
 {chr(10).join(products_lines)}
-- **Dila Regulatory Boundary:** Dila operates strictly as a pure non-custodial software infrastructure platform. It does NOT take custody of funds, issue loans, or act as a bank; all transactions route through CBN-licensed commercial banks and regulated payment service providers.
+- **Dila Regulatory Boundary:** Dila operates strictly as an offline-first, English and Hausa non-custodial software infrastructure tool. It is NOT a licensed bank, payment service provider (PSP), lender, or deposit-taking institution; all transactions route through CBN-licensed commercial banks and regulated payment providers.
 - **Dila Pilot Onboarding Portal:** https://dila-pilot.asabiyyah.com
 
 ## Founding Leadership
 """ + "\n".join([
-        f"- **{t['name']}** — {t['role']} ({t['equity_share']} Equity): {t['summary']}"
+        f"- **{t['name']}**: {t['role']} ({t['equity_share']} Equity). {t['summary']}"
         for t in team_data
     ]) + f"""
 
@@ -204,7 +205,7 @@ def build():
                 {
                     "loc": "/assets/brand/asabiyyah-horizontal.png",
                     "title": "Asabiyyah Technologies Ltd Official Logo",
-                    "caption": "Asabiyyah Technologies Ltd — Building Technology That Matters"
+                    "caption": "Asabiyyah Technologies Ltd: Building Technology That Matters"
                 },
                 {
                     "loc": "/assets/brand/og-asabiyyah.png",
@@ -239,8 +240,8 @@ def build():
             "images": [
                 {
                     "loc": "/assets/products/dila/dila_product_lockup_asabiyyah.svg",
-                    "title": "Dila — Community Savings Platform by Asabiyyah",
-                    "caption": "Non-custodial double-entry ledger software for Adashe and cooperative thrifts"
+                    "title": "Dila: Community Savings & Adashe Ledger by Asabiyyah",
+                    "caption": "Offline-first, English and Hausa non-custodial double-entry ledger software"
                 }
             ]
         },
@@ -256,7 +257,7 @@ def build():
             "name": "Contact",
             "path": "/contact",
             "out_file": os.path.join(DIST_DIR, "contact", "index.html"),
-            "renderer": lambda: render_contact_page(company_data),
+            "renderer": lambda: render_contact_page(company_data, faqs_data),
             "priority": "0.8",
             "changefreq": "monthly"
         },
@@ -278,6 +279,12 @@ def build():
             f.write(html_content)
         size_kb = os.path.getsize(route["out_file"]) / 1024
         print(f" [✓] Compiled route: {route['path']:<15} -> {os.path.relpath(route['out_file'], BASE_DIR)} ({size_kb:.1f} KB)")
+
+    # 4b. Compile Branded 404 Page (noindex, excluded from sitemap)
+    not_found_path = os.path.join(DIST_DIR, "404.html")
+    with open(not_found_path, "w", encoding="utf-8") as f:
+        f.write(render_404_page(company_data))
+    print(f" [✓] Compiled 404 fallback -> dist/404.html ({os.path.getsize(not_found_path) / 1024:.1f} KB)")
 
     # 5. Copy Static Public Assets
     assets_src = os.path.join(PUBLIC_DIR, "assets")

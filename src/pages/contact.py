@@ -7,20 +7,35 @@ from src.components.header import render_header
 from src.components.footer import render_footer
 from src.components.contact_form import render_contact_form
 from src.components.breadcrumbs import render_breadcrumbs, build_breadcrumb_schema
+from src.components.faq_section import render_faq_section, build_faq_schema
 
-def render_contact_page(company_data):
+def render_contact_page(company_data, faqs_data=None):
+    contact_faqs = (faqs_data or {}).get("contact", [])
+    faq_html = render_faq_section(
+        contact_faqs,
+        eyebrow="Engagement & Onboarding FAQ",
+        title="Contact & Onboarding Questions",
+        subtitle="Direct answers on response times, registered office details, and Dila pilot routing.",
+        section_bg="bg-white"
+    )
+
     breadcrumb_items = [
         {"name": "Home", "href": "/"},
         {"name": "Contact Us", "href": "/contact"}
     ]
     breadcrumbs_html = render_breadcrumbs(breadcrumb_items)
 
+    extra_nodes = [build_breadcrumb_schema(breadcrumb_items, "/contact")]
+    faq_schema = build_faq_schema(contact_faqs)
+    if faq_schema:
+        extra_nodes.append(faq_schema)
+
     head_html = render_head(
-        title="Contact Us — Corporate Desk & Project Inquiries | Asabiyyah Technologies Ltd",
-        description="Contact Asabiyyah Technologies Ltd in Jigawa & Kano, Nigeria (info@asabiyyah.com, +234 806 475 3943). Dila pilot requests: https://dila-pilot.asabiyyah.com.",
+        title="Contact Us & Project Inquiries | Asabiyyah Technologies Ltd",
+        description="Contact Asabiyyah Technologies Ltd in Nigeria (info@asabiyyah.com, +234 806 475 3943). Dila pilot applications route directly to https://dila-pilot.asabiyyah.com.",
         canonical_path="/contact",
         page_type="ContactPage",
-        extra_graph_nodes=[build_breadcrumb_schema(breadcrumb_items, "/contact")]
+        extra_graph_nodes=extra_nodes
     )
 
     header_html = render_header(active_route="/contact", company_data=company_data)
@@ -69,8 +84,8 @@ def render_contact_page(company_data):
                   <svg class="w-5 h-5 text-slate-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                   <div>
                     <strong class="text-slate-900 block font-semibold">{company_data['legal_name']}</strong>
-                    <span>2, Kunya - B Mutum Road, Babura Town,</span><br>
-                    <span>Jigawa State, Nigeria — 732104</span>
+                    <span>2, Kunya-B Mutum Road, Babura Town,</span><br>
+                    <span>Jigawa State, Nigeria (732104)</span>
                   </div>
                 </div>
 
@@ -94,7 +109,7 @@ def render_contact_page(company_data):
               <div class="mt-6 pt-6 border-t border-slate-100 grid grid-cols-2 gap-4 text-xs">
                 <div>
                   <span class="text-slate-500 block mb-0.5">Operating Hours</span>
-                  <strong class="text-slate-800">Mon–Fri: 08:00–17:00 WAT</strong>
+                  <strong class="text-slate-800">Mon to Fri: 08:00 to 17:00 WAT</strong>
                 </div>
                 <div>
                   <span class="text-slate-500 block mb-0.5">Response SLA</span>
@@ -161,6 +176,8 @@ def render_contact_page(company_data):
         </div>
       </div>
     </section>
+
+    {faq_html}
   </main>
 
   {footer_html}

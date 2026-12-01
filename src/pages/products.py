@@ -28,8 +28,10 @@ def render_products_page(company_data, products_data, faqs_data=None):
         extra_nodes.append({
             "@type": "SoftwareApplication",
             "name": p["full_title"],
-            "applicationCategory": p["category_badge"],
-            "operatingSystem": "Web, Android, iOS, Cross-Platform",
+            "applicationCategory": p.get("schema_category", "BusinessApplication"),
+            "operatingSystem": p.get("operating_system", "Web, Android, iOS"),
+            "inLanguage": ["en", "ha"],
+            "softwareVersion": p.get("stage_short", p["status"]),
             "url": app_url,
             "description": p["description"],
             "creator": {"@id": f"{base_url}/#organization"}
@@ -39,8 +41,8 @@ def render_products_page(company_data, products_data, faqs_data=None):
         extra_nodes.append(faq_schema)
 
     head_html = render_head(
-        title="Products & Initiatives — Dila, AMANA SHIELD & ClassGPT-N | Asabiyyah Technologies Ltd",
-        description="Explore Asabiyyah's product portfolio: Dila cooperative savings software (dila-pilot.asabiyyah.com), AMANA SHIELD scam detector, and ClassGPT-N AI tutor.",
+        title="Products: Dila, AMANA SHIELD & ClassGPT-N | Asabiyyah",
+        description="Explore Dila (offline-first English & Hausa Adashe software at dila-pilot.asabiyyah.com), AMANA SHIELD scam detection API, and ClassGPT-N research.",
         canonical_path="/products",
         page_type="CollectionPage",
         extra_graph_nodes=extra_nodes
@@ -82,6 +84,52 @@ def render_products_page(company_data, products_data, faqs_data=None):
       </div>
     </section>
 
+    <!-- PRODUCT COMPARISON MATRIX BY DEVELOPMENT STAGE (AEO) -->
+    <section class="py-12 bg-white border-b border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-6">
+          <span class="text-xs font-bold text-[#C8960C] uppercase tracking-wider block mb-1">At-a-Glance Comparison</span>
+          <h2 class="text-2xl font-extrabold text-[#0A192F] font-display tracking-tight">Portfolio Overview by Development Stage</h2>
+        </div>
+        <div class="overflow-x-auto bg-white rounded-2xl border border-slate-200 shadow-sm">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#F7F8FA] border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">
+                <th class="py-3.5 px-5">Product / Initiative</th>
+                <th class="py-3.5 px-5">Current Stage</th>
+                <th class="py-3.5 px-5">Languages</th>
+                <th class="py-3.5 px-5">Connectivity Model</th>
+                <th class="py-3.5 px-5">Regulatory / Operational Scope</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="py-4 px-5 font-bold text-[#0D1B3E]"><a href="#dila" class="hover:underline">Dila</a></td>
+                <td class="py-4 px-5"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-xs font-semibold">Closed-Cohort Alpha Pilot</span></td>
+                <td class="py-4 px-5 text-slate-700">English &amp; Hausa</td>
+                <td class="py-4 px-5 text-slate-700">Offline-first (SQLite sync)</td>
+                <td class="py-4 px-5 text-slate-700">Non-custodial Adashe ledger tool; not a bank, PSP, or lender</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 font-bold text-[#0D1B3E]"><a href="#amana-shield" class="hover:underline">AMANA SHIELD</a></td>
+                <td class="py-4 px-5"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-xs font-semibold">Functional Backend API</span></td>
+                <td class="py-4 px-5 text-slate-700">English &amp; Hausa</td>
+                <td class="py-4 px-5 text-slate-700">Low-bandwidth WhatsApp API</td>
+                <td class="py-4 px-5 text-slate-700">Civic scam &amp; phishing detection (AI4Elections 2026 initiative)</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 font-bold text-[#0D1B3E]"><a href="#classgpt-n" class="hover:underline">ClassGPT-N</a></td>
+                <td class="py-4 px-5"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-900 text-xs font-semibold">Research Prototype</span></td>
+                <td class="py-4 px-5 text-slate-700">Hausa Voice &amp; English</td>
+                <td class="py-4 px-5 text-slate-700">Offline-first local Qwen 2.5B</td>
+                <td class="py-4 px-5 text-slate-700">Curriculum-grounded classroom tutoring research prototype</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <!-- PRODUCT PORTFOLIO CONTAINER -->
     <section class="py-16 sm:py-20 bg-slate-50/50 border-b border-slate-100">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -97,7 +145,7 @@ def render_products_page(company_data, products_data, faqs_data=None):
             </div>
             <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">Internal Tool</span>
           </div>
-          <h2 class="text-lg font-bold text-[#0A192F] font-display mb-1">ResolveIQ — Incident &amp; Workflow Intelligence</h2>
+          <h2 class="text-lg font-bold text-[#0A192F] font-display mb-1">ResolveIQ: Incident &amp; Workflow Intelligence</h2>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
             An internal operational knowledge-base and customer support resolution engine developed to streamline troubleshooting for field deployments of Dila and AMANA SHIELD. Currently utilized strictly within Asabiyyah internal engineering operations.
           </p>

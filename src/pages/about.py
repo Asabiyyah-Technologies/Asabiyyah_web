@@ -46,7 +46,7 @@ def render_about_page(company_data, team_data, faqs_data=None):
         extra_nodes.append(faq_schema)
 
     head_html = render_head(
-        title="About Us — Governance, Leadership & Philosophy | Asabiyyah Technologies Ltd",
+        title="About Asabiyyah Technologies Ltd | Governance & Leadership",
         description="Learn about Asabiyyah Technologies Ltd (RC 9918400), our Ibn Khaldun philosophy, statutory governance under CAMA 2020, and founding leadership team.",
         canonical_path="/about",
         page_type="AboutPage",
@@ -102,7 +102,7 @@ def render_about_page(company_data, team_data, faqs_data=None):
             </h2>
             <div class="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed">
               <p>
-                In the fourteenth century, the renowned North African philosopher and historian <strong>Ibn Khaldun (1332–1406)</strong> introduced the concept of <em>'Asabiyyah</em> in his seminal work, the <em>Muqaddimah</em>. He identified <em>'Asabiyyah</em>—often translated as social cohesion, collective solidarity, mutual responsibility, and shared communal resolve—as the foundational force that enables communities to survive adversity, construct lasting institutions, and govern themselves equitably.
+                In the fourteenth century, the renowned North African philosopher and historian <strong>Ibn Khaldun (1332 to 1406)</strong> introduced the concept of <em>'Asabiyyah</em> in his seminal work, the <em>Muqaddimah</em>. He identified <em>'Asabiyyah</em>, often translated as social cohesion, collective solidarity, mutual responsibility, and shared communal resolve, as the foundational force that enables communities to survive adversity, construct lasting institutions, and govern themselves equitably.
               </p>
               <p>
                 At Asabiyyah Technologies Ltd, we believe that modern digital tools must reinforce, rather than undermine or extract from, this organic social trust. In an era where opaque algorithmic systems frequently exploit vulnerability and disregard regional infrastructure constraints, our engineering is deliberately grounded in code-enforced transparency, mutual accountability, and resilient offline utility.
@@ -217,7 +217,7 @@ def render_about_page(company_data, team_data, faqs_data=None):
               </tr>
               <tr>
                 <td class="py-4 px-6 font-semibold text-slate-900">Statutory Head Office</td>
-                <td class="py-4 px-6 text-slate-800">{company_data['registered_address']['street']}, {company_data['registered_address']['town']}, {company_data['registered_address']['state']}, {company_data['registered_address']['country']} — {company_data['registered_address']['post_code']}</td>
+                <td class="py-4 px-6 text-slate-800">{company_data['registered_address']['street']}, {company_data['registered_address']['town']}, {company_data['registered_address']['state']}, {company_data['registered_address']['country']} ({company_data['registered_address']['post_code']})</td>
                 <td class="py-4 px-6 text-slate-500 text-xs hidden sm:table-cell">Principal Place of Business Registered with CAC</td>
               </tr>
               <tr>
@@ -271,16 +271,16 @@ def render_about_page(company_data, team_data, faqs_data=None):
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
             <span class="text-[11px] font-bold uppercase tracking-wider text-[#C8960C] block mb-1">Corporate Seat</span>
-            <h4 class="text-base font-bold text-[#0A192F] mb-2 font-display">Babura, Jigawa State</h4>
+            <h3 class="text-base font-bold text-[#0A192F] mb-2 font-display">Babura, Jigawa State</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
-              2, Kunya - B Mutum Road, Babura Town.<br>
+              2, Kunya-B Mutum Road, Babura Town (732104).<br>
               Registered head office, statutory filings, and primary governance domicile.
             </p>
           </div>
 
           <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
             <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 block mb-1">Systems Lab</span>
-            <h4 class="text-base font-bold text-[#0A192F] mb-2 font-display">Jos, Plateau State</h4>
+            <h3 class="text-base font-bold text-[#0A192F] mb-2 font-display">Jos, Plateau State</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
               Applied systems engineering lab, quantized AI model testing, and edge synchronization research.
             </p>
@@ -288,7 +288,7 @@ def render_about_page(company_data, team_data, faqs_data=None):
 
           <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
             <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 block mb-1">Commercial Operations</span>
-            <h4 class="text-base font-bold text-[#0A192F] mb-2 font-display">Kano Municipal, Kano</h4>
+            <h3 class="text-base font-bold text-[#0A192F] mb-2 font-display">Kano Municipal, Kano</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
               Commercial operations hub, cooperative society partnerships, and Dila field trial administration.
             </p>
@@ -296,7 +296,7 @@ def render_about_page(company_data, team_data, faqs_data=None):
 
           <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
             <span class="text-[11px] font-bold uppercase tracking-wider text-purple-600 block mb-1">Institutional Liaison</span>
-            <h4 class="text-base font-bold text-[#0A192F] mb-2 font-display">Abuja, FCT</h4>
+            <h3 class="text-base font-bold text-[#0A192F] mb-2 font-display">Abuja, FCT</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
               Institutional desk for regulatory dialogue, civic AI partnerships, and national digital infrastructure tenders.
             </p>

@@ -48,8 +48,8 @@ def render_services_page(company_data, services_data, faqs_data=None):
         extra_nodes.append(faq_schema)
 
     head_html = render_head(
-        title="Commercial Services & Engineering Practices | Asabiyyah Technologies Ltd",
-        description="Explore Asabiyyah's four commercial practices: Custom Enterprise Software, Applied AI RAG, Double-Entry Automation Ledgers, and Offline Infrastructure.",
+        title="Commercial Engineering Services | Asabiyyah Technologies Ltd",
+        description="Explore Asabiyyah's core capabilities: Custom Software, Applied AI, Business Process Automation, Data Engineering & Analytics, and Offline Systems.",
         canonical_path="/services",
         page_type="WebPage",
         extra_graph_nodes=extra_nodes
@@ -77,7 +77,7 @@ def render_services_page(company_data, services_data, faqs_data=None):
             Commercial Engineering Practices
           </h1>
           <p class="text-lg text-slate-600 leading-relaxed" data-speakable="true">
-            We partner with enterprises, financial institutions, cooperatives, and civic organizations to engineer high-integrity digital systems that solve real operational bottlenecks.
+            Asabiyyah Technologies Ltd partners with businesses, cooperatives, and civic institutions across six core capabilities: Custom Software Engineering, AI and Intelligent Systems, Business Process Automation, Data Engineering and Analytics, Digital Infrastructure, and Offline-First Multilingual Technology.
           </p>
         </div>
       </div>
