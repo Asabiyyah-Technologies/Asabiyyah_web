@@ -28,7 +28,7 @@ def render_product_card(product, featured=False):
     features_html = "".join([
         f"""
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-          <div class="text-sm font-bold text-[#0A192F] mb-1">{f['title']}</div>
+          <h3 class="text-sm font-bold text-[#0A192F] mb-1">{f['title']}</h3>
           <div class="text-xs text-slate-600 leading-relaxed">{f['description']}</div>
         </div>
         """ for f in product.get("key_features", [])
@@ -70,6 +70,15 @@ def render_product_card(product, featured=False):
         </div>
         """
 
+    cta_link = product.get("cta_link", "/contact")
+    is_external = product.get("cta_external", False) or cta_link.startswith("http")
+    cta_attrs = ' target="_blank" rel="noopener noreferrer"' if is_external else ""
+    cta_icon = (
+        '<svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>'
+        if is_external else
+        '<svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>'
+    )
+
     return f"""
     <article id="{product['slug']}" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-8 sm:p-10 mb-12 hover:shadow-md transition-shadow">
       <!-- Header Meta -->
@@ -88,9 +97,9 @@ def render_product_card(product, featured=False):
       <!-- Core Title & Subhead -->
       <div class="pt-6">
         {logo_display}
-        <h3 class="text-2xl sm:text-3xl font-extrabold text-[#0A192F] font-display mb-2">{product['full_title']}</h3>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A192F] font-display mb-2">{product['full_title']}</h2>
         <p class="text-base font-semibold text-[#0D2B4E] max-w-2xl mb-4">{product['tagline']}</p>
-        <p class="text-sm text-slate-600 leading-relaxed max-w-4xl mb-6">{product['description']}</p>
+        <p class="text-sm text-slate-600 leading-relaxed max-w-4xl mb-6" data-speakable="true">{product['description']}</p>
       </div>
 
       <!-- Feature Grid -->
@@ -112,9 +121,9 @@ def render_product_card(product, featured=False):
         <div class="text-xs text-slate-500">
           Maintained by Asabiyyah Technologies Ltd Systems Engineering Desk
         </div>
-        <a href="{product['cta_link']}" class="inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold text-white bg-[#0D2B4E] hover:bg-[#0A192F] rounded-lg shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-600">
+        <a href="{cta_link}"{cta_attrs} class="inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold text-white bg-[#0D2B4E] hover:bg-[#0A192F] rounded-lg shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-600">
           <span>{product['cta_text']}</span>
-          <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          {cta_icon}
         </a>
       </div>
     </article>

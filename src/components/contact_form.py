@@ -9,10 +9,26 @@ def render_contact_form():
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 sm:p-10">
       <div class="mb-8">
         <span class="text-xs font-bold text-[#C8960C] uppercase tracking-wider block mb-1">Direct Communication Channel</span>
-        <h3 class="text-2xl font-extrabold text-[#0A192F] font-display">Initiate a Project Conversation</h3>
+        <h2 class="text-2xl font-extrabold text-[#0A192F] font-display">Initiate a Project Conversation</h2>
         <p class="text-sm text-slate-600 mt-2">
-          Submit your project requirements, institutional brief, or pilot participation inquiry. Our engineering team evaluates technical feasibility and replies within 24 business hours.
+          Submit your project requirements, institutional brief, or general inquiry. For Dila cooperative pilot applications, apply directly at <a href="https://dila-pilot.asabiyyah.com" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#0D2B4E] underline underline-offset-2 hover:text-blue-700">dila-pilot.asabiyyah.com</a>.
         </p>
+      </div>
+
+      <!-- Dynamic Dila Pilot Redirect Notice (Shown when ?type=dila-pilot or Dila Pilot Access is selected) -->
+      <div id="dilaPilotNotice" class="hidden mb-6 p-5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950" role="region" aria-label="Dila Pilot Application Portal">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">Dedicated Dila Pilot Onboarding</div>
+            <p class="text-sm text-amber-900">
+              All Dila cooperative and Adashe pilot requests are handled directly on our dedicated pilot portal.
+            </p>
+          </div>
+          <a href="https://dila-pilot.asabiyyah.com" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#0D2B4E] hover:bg-[#0A192F] rounded-lg shadow-sm transition-all">
+            <span>Go to dila-pilot.asabiyyah.com</span>
+            <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
       </div>
 
       <form id="contactForm" class="space-y-6" onsubmit="handleContactSubmit(event)" novalidate>
@@ -126,12 +142,27 @@ def render_contact_form():
           tsField.value = Date.now().toString();
         }
 
-        // Auto-select inquiry type from URL query string
+        const DILA_PILOT_URL = 'https://dila-pilot.asabiyyah.com';
         const urlParams = new URLSearchParams(window.location.search);
         const inquiryTypeSelect = document.getElementById('inquiryType');
+        const pilotNotice = document.getElementById('dilaPilotNotice');
+
+        function syncPilotNoticeVisibility() {
+          if (!pilotNotice || !inquiryTypeSelect) return;
+          if (inquiryTypeSelect.value === 'Dila Pilot Access') {
+            pilotNotice.classList.remove('hidden');
+          } else {
+            pilotNotice.classList.add('hidden');
+          }
+        }
+
         if (inquiryTypeSelect) {
           if (urlParams.get('type') === 'dila-pilot') {
             inquiryTypeSelect.value = 'Dila Pilot Access';
+            syncPilotNoticeVisibility();
+            // Redirect legacy dila-pilot query links directly to the dedicated Dila Pilot Portal
+            window.location.replace(DILA_PILOT_URL);
+            return;
           } else if (urlParams.get('practice') === 'custom-software') {
             inquiryTypeSelect.value = 'Custom Enterprise Software';
           } else if (urlParams.get('practice') === 'applied-ai') {
@@ -141,6 +172,8 @@ def render_contact_form():
           } else if (urlParams.get('practice') === 'digital-infrastructure') {
             inquiryTypeSelect.value = 'Data Engineering & Resilient Infrastructure';
           }
+          inquiryTypeSelect.addEventListener('change', syncPilotNoticeVisibility);
+          syncPilotNoticeVisibility();
         }
       });
 

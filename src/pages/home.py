@@ -7,16 +7,55 @@ from src.components.header import render_header
 from src.components.footer import render_footer
 from src.components.service_card import render_service_card
 from src.components.disclaimer_box import render_disclaimer_box
+from src.components.faq_section import render_faq_section, build_faq_schema
 
-def render_home_page(company_data, services_data, products_data, team_data):
+def render_home_page(company_data, services_data, products_data, team_data, faqs_data=None):
     # Service Cards HTML
     services_cards_html = "\n".join([render_service_card(s, detailed=False) for s in services_data])
+    home_faqs = (faqs_data or {}).get("home", [])
+    faq_html = render_faq_section(home_faqs, section_bg="bg-slate-50/70")
 
-    # Head & SEO
+    base_url = "https://www.asabiyyah.com"
+    extra_nodes = [
+        {
+            "@type": "OfferCatalog",
+            "@id": f"{base_url}/#service-catalog",
+            "name": "Asabiyyah Commercial Engineering Practices",
+            "itemListElement": [
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": s["title"],
+                        "description": s["description"],
+                        "url": f"{base_url}/services#{s['slug']}",
+                        "provider": {"@id": f"{base_url}/#organization"}
+                    }
+                }
+                for s in services_data
+            ]
+        },
+        {
+            "@type": "SoftwareApplication",
+            "name": "Dila — Community Savings & Cooperative Platform",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Android, iOS, Web",
+            "url": "https://dila-pilot.asabiyyah.com",
+            "description": "Pure non-custodial double-entry accounting and rotation scheduling software for African Adashe and cooperative savings groups.",
+            "creator": {"@id": f"{base_url}/#organization"}
+        }
+    ]
+    faq_schema = build_faq_schema(home_faqs)
+    if faq_schema:
+        extra_nodes.append(faq_schema)
+
+    # Head & SEO / AEO
     head_html = render_head(
-        title="Asabiyyah Technologies Ltd — Building Technology That Matters",
-        description="African technology company engineering high-integrity software, intelligent systems, and resilient digital infrastructure for enterprises, institutions, and communities.",
-        canonical_path="/"
+        title="Asabiyyah Technologies Ltd | Custom Software, Applied AI & Offline Infrastructure",
+        description="Asabiyyah Technologies Ltd (RC 9918400) builds custom enterprise software, grounded applied AI, double-entry ledgers, and offline-first infrastructure in Africa.",
+        canonical_path="/",
+        page_type="WebPage",
+        extra_graph_nodes=extra_nodes
     )
 
     header_html = render_header(active_route="/", company_data=company_data)
@@ -46,8 +85,8 @@ def render_home_page(company_data, services_data, products_data, team_data):
               Engineering <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#0D2B4E] via-[#1B2A4A] to-blue-700">High-Integrity</span> Systems for African Realities.
             </h1>
 
-            <p class="text-lg sm:text-xl text-slate-600 leading-relaxed font-normal max-w-2xl mb-8">
-              Asabiyyah Technologies Ltd is an African technology house. We engineer custom enterprise software, grounded artificial intelligence systems, and resilient digital infrastructure designed to thrive under real-world connectivity constraints.
+            <p class="text-lg sm:text-xl text-slate-600 leading-relaxed font-normal max-w-2xl mb-8" data-speakable="true">
+              Asabiyyah Technologies Ltd is an African technology house (RC 9918400). We engineer custom enterprise software, grounded artificial intelligence systems, and offline-first digital infrastructure built for real-world African connectivity and institutional constraints.
             </p>
 
             <!-- Action CTAs -->
@@ -89,17 +128,15 @@ def render_home_page(company_data, services_data, products_data, team_data):
               <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-amber-500 rounded-3xl opacity-20 blur-xl"></div>
               
               <div class="relative bg-white rounded-3xl p-8 border border-slate-200/90 shadow-xl">
-                <!-- Card Header -->
+                <!-- Card Header (Refined Original Identity) -->
                 <div class="flex items-center justify-between pb-6 border-b border-slate-100">
                   <div class="flex items-center gap-3">
-                    <svg class="w-10 h-10" viewBox="0 0 100 100" fill="none">
-                      <circle cx="50" cy="50" r="42" stroke="#0D2B4E" stroke-width="4" opacity="0.2"/>
-                      <path d="M50 8 C26.8 8 8 26.8 8 50 C8 73.2 26.8 92 50 92 C67.5 92 82.5 81.2 88.7 65.8 C80.6 75.8 68.3 82.2 54.5 82.2 C36.8 82.2 22.5 67.9 22.5 50.2 C22.5 32.5 36.8 18.2 54.5 18.2 C61.5 18.2 68 20.5 73.3 24.3 C66.5 14.2 58.8 8 50 8 Z" fill="#0D2B4E"/>
-                      <path d="M56 32 C47.7 32 41 38.7 41 47 C41 55.3 47.7 62 56 62 C61.8 62 66.8 58.7 69.3 53.9 C65.9 56.3 61.7 57.7 57.2 57.7 C50.2 57.7 44.5 52 44.5 45 C44.5 38 50.2 32.3 57.2 32.3 C60.4 32.3 63.3 33.5 65.6 35.5 C62.8 33.3 59.6 32 56 32 Z" fill="#C8960C"/>
-                    </svg>
+                    <img src="/assets/brand/asabiyyah-mark.png" alt="Asabiyyah Technologies Ltd Emblem" width="44" height="44" class="w-11 h-11 object-contain shrink-0">
                     <div>
-                      <span class="font-extrabold text-base text-[#0A192F] tracking-wide block font-display leading-tight">ASABIYYAH</span>
-                      <span class="text-[10px] tracking-widest font-bold text-[#C8960C] uppercase block">TECHNOLOGIES LTD</span>
+                      <img src="/assets/brand/asabiyyah-wordmark.png" alt="ASABIYYAH" width="136" height="17" class="h-[16px] w-auto object-contain object-left">
+                      <span class="text-[9.5px] tracking-[0.22em] font-bold uppercase block mt-1 leading-none">
+                        <span class="text-[#C8960C]">TECHNOLOGIES</span> <span class="text-[#0A192F]">LTD</span>
+                      </span>
                     </div>
                   </div>
                   <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">ACTIVE</span>
@@ -294,8 +331,9 @@ def render_home_page(company_data, services_data, products_data, team_data):
                     <span>Inspect Dila Specifications</span>
                     <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                   </a>
-                  <a href="/contact?type=dila-pilot" class="inline-flex items-center px-5 py-2.5 text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg transition-all">
-                    Request Pilot Access
+                  <a href="https://dila-pilot.asabiyyah.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-2.5 text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg transition-all">
+                    <span>Request Pilot Access</span>
+                    <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                   </a>
                 </div>
               </div>
@@ -498,6 +536,8 @@ def render_home_page(company_data, services_data, products_data, team_data):
         </div>
       </div>
     </section>
+
+    {faq_html}
 
     <!-- FINAL CONVERSION BANNER -->
     <section class="py-20 bg-gradient-to-br from-[#0A192F] via-[#0D2B4E] to-[#1B2A4A] text-white">

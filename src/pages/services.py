@@ -6,15 +6,53 @@ from src.components.seo import render_head
 from src.components.header import render_header
 from src.components.footer import render_footer
 from src.components.service_card import render_service_card
+from src.components.breadcrumbs import render_breadcrumbs, build_breadcrumb_schema
+from src.components.faq_section import render_faq_section, build_faq_schema
 
-def render_services_page(company_data, services_data):
+def render_services_page(company_data, services_data, faqs_data=None):
     # Detailed Service Sections
     services_html = "\n".join([render_service_card(s, detailed=True) for s in services_data])
+    services_faqs = (faqs_data or {}).get("services", [])
+    faq_html = render_faq_section(services_faqs, section_bg="bg-white")
+
+    breadcrumb_items = [
+        {"name": "Home", "href": "/"},
+        {"name": "Commercial Services", "href": "/services"}
+    ]
+    breadcrumbs_html = render_breadcrumbs(breadcrumb_items)
+
+    base_url = "https://www.asabiyyah.com"
+    extra_nodes = [
+        build_breadcrumb_schema(breadcrumb_items, "/services"),
+        {
+            "@type": "OfferCatalog",
+            "name": "Asabiyyah Commercial Engineering Practices",
+            "itemListElement": [
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": s["title"],
+                        "serviceType": s["title"],
+                        "description": s["description"],
+                        "url": f"{base_url}/services#{s['slug']}",
+                        "provider": {"@id": f"{base_url}/#organization"}
+                    }
+                }
+                for s in services_data
+            ]
+        }
+    ]
+    faq_schema = build_faq_schema(services_faqs)
+    if faq_schema:
+        extra_nodes.append(faq_schema)
 
     head_html = render_head(
-        title="Commercial Services & Engineering Practices",
-        description="Explore Asabiyyah's commercial practices: Custom Enterprise Software, Applied AI & Intelligent Systems, Process Automation Ledgers, and Resilient Digital Infrastructure.",
-        canonical_path="/services"
+        title="Commercial Services & Engineering Practices | Asabiyyah Technologies Ltd",
+        description="Explore Asabiyyah's four commercial practices: Custom Enterprise Software, Applied AI RAG, Double-Entry Automation Ledgers, and Offline Infrastructure.",
+        canonical_path="/services",
+        page_type="WebPage",
+        extra_graph_nodes=extra_nodes
     )
 
     header_html = render_header(active_route="/services", company_data=company_data)
@@ -31,13 +69,14 @@ def render_services_page(company_data, services_data):
     <section class="bg-gradient-to-b from-slate-50 to-white py-16 sm:py-24 border-b border-slate-100">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
+          {breadcrumbs_html}
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold mb-4 border border-slate-200">
             <span>Commercial Offerings</span>
           </div>
           <h1 class="text-4xl sm:text-5xl font-extrabold text-[#0A192F] font-display tracking-tight mb-6">
             Commercial Engineering Practices
           </h1>
-          <p class="text-lg text-slate-600 leading-relaxed">
+          <p class="text-lg text-slate-600 leading-relaxed" data-speakable="true">
             We partner with enterprises, financial institutions, cooperatives, and civic organizations to engineer high-integrity digital systems that solve real operational bottlenecks.
           </p>
         </div>
@@ -198,10 +237,12 @@ def render_services_page(company_data, services_data):
       </div>
     </section>
 
+    {faq_html}
+
     <!-- BOTTOM CTA BANNER -->
     <section class="py-16 bg-[#0A192F] text-white">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h3 class="text-2xl sm:text-3xl font-extrabold font-display mb-4">Have an Enterprise or Institutional Project?</h3>
+        <h2 class="text-2xl sm:text-3xl font-extrabold font-display mb-4">Have an Enterprise or Institutional Project?</h2>
         <p class="text-slate-300 text-sm max-w-xl mx-auto mb-8">
           Connect with our software architects to review your technical scope, expected concurrency, and target timelines.
         </p>

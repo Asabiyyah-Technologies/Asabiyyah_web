@@ -6,12 +6,21 @@ from src.components.seo import render_head
 from src.components.header import render_header
 from src.components.footer import render_footer
 from src.components.contact_form import render_contact_form
+from src.components.breadcrumbs import render_breadcrumbs, build_breadcrumb_schema
 
 def render_contact_page(company_data):
+    breadcrumb_items = [
+        {"name": "Home", "href": "/"},
+        {"name": "Contact Us", "href": "/contact"}
+    ]
+    breadcrumbs_html = render_breadcrumbs(breadcrumb_items)
+
     head_html = render_head(
-        title="Contact Us — Corporate Desk & Project Inquiries",
-        description="Initiate a project conversation with Asabiyyah Technologies Ltd. Submit your enterprise software scope, cooperative automation brief, or pilot participation inquiry.",
-        canonical_path="/contact"
+        title="Contact Us — Corporate Desk & Project Inquiries | Asabiyyah Technologies Ltd",
+        description="Contact Asabiyyah Technologies Ltd in Jigawa & Kano, Nigeria (info@asabiyyah.com, +234 806 475 3943). Dila pilot requests: https://dila-pilot.asabiyyah.com.",
+        canonical_path="/contact",
+        page_type="ContactPage",
+        extra_graph_nodes=[build_breadcrumb_schema(breadcrumb_items, "/contact")]
     )
 
     header_html = render_header(active_route="/contact", company_data=company_data)
@@ -29,14 +38,15 @@ def render_contact_page(company_data):
     <section class="bg-gradient-to-b from-slate-50 to-white py-16 sm:py-24 border-b border-slate-100">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
+          {breadcrumbs_html}
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold mb-4 border border-slate-200">
             <span>Corporate Communication</span>
           </div>
           <h1 class="text-4xl sm:text-5xl font-extrabold text-[#0A192F] font-display tracking-tight mb-6">
             Start a Conversation with Our Team
           </h1>
-          <p class="text-lg text-slate-600 leading-relaxed">
-            Whether you require bespoke software engineering, enterprise process automation, or participation in the Dila platform pilot, our leadership and engineering team will review your parameters.
+          <p class="text-lg text-slate-600 leading-relaxed" data-speakable="true">
+            Reach Asabiyyah Technologies Ltd for custom enterprise software, applied AI systems, or process automation ledgers. Cooperative organizers requesting Dila pilot access can apply directly at <a href="https://dila-pilot.asabiyyah.com" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#0D2B4E] underline underline-offset-2 hover:text-blue-700">dila-pilot.asabiyyah.com</a>.
           </p>
         </div>
       </div>
@@ -52,7 +62,7 @@ def render_contact_page(company_data):
             <!-- Registered Office Card -->
             <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm">
               <span class="text-xs font-bold text-[#C8960C] uppercase tracking-wider block mb-2">Registered Seat</span>
-              <h3 class="text-xl font-extrabold text-[#0A192F] font-display mb-4">Statutory Head Office</h3>
+              <h2 class="text-xl font-extrabold text-[#0A192F] font-display mb-4">Statutory Head Office</h2>
               
               <div class="space-y-4 text-sm text-slate-600">
                 <div class="flex items-start gap-3">
@@ -93,11 +103,24 @@ def render_contact_page(company_data):
               </div>
             </div>
 
+            <!-- Dedicated Dila Pilot Portal Card -->
+            <div class="bg-gradient-to-br from-amber-50 to-white rounded-2xl border border-amber-300/90 p-6 shadow-sm flex items-center justify-between gap-4">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">Dila Cooperative Pilot</div>
+                <h3 class="text-base font-bold text-slate-900">Dila Pilot Application Portal</h3>
+                <p class="text-xs text-slate-600 mt-1">Direct onboarding for Adashe organizers &amp; cooperatives.</p>
+              </div>
+              <a href="https://dila-pilot.asabiyyah.com" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center px-4 py-2.5 rounded-xl bg-[#0D2B4E] hover:bg-[#0A192F] text-white font-semibold text-xs transition-colors shadow-sm">
+                <span>Apply on Portal</span>
+                <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+            </div>
+
             <!-- Fast-Track WhatsApp Card -->
             <div class="bg-gradient-to-br from-emerald-50 to-white rounded-2xl border border-emerald-200/80 p-6 shadow-sm flex items-center justify-between">
               <div>
                 <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">Direct Messaging</div>
-                <h4 class="text-base font-bold text-slate-900">WhatsApp Corporate Desk</h4>
+                <h3 class="text-base font-bold text-slate-900">WhatsApp Corporate Desk</h3>
                 <p class="text-xs text-slate-600 mt-1">Direct channel for urgent institutional inquiries.</p>
               </div>
               <a href="https://wa.me/2348064753943" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-colors shadow-sm">
@@ -108,7 +131,7 @@ def render_contact_page(company_data):
 
             <!-- Regional Operating Footprint -->
             <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Operating Network</h4>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Operating Network</h3>
               <ul class="space-y-2 text-xs text-slate-600">
                 <li class="flex items-center justify-between py-1 border-b border-slate-100">
                   <span class="font-medium text-slate-800">Babura, Jigawa State</span>

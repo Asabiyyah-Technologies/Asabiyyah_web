@@ -104,10 +104,20 @@ def run_tests():
                 f"Compiler exited with code {proc.returncode} in {build_time:.3f}s")
 
     # TEST 3: Verification of dist output directory & core configuration files
-    core_files = ["index.html", "sitemap.xml", "robots.txt", "_headers", "_redirects"]
-    missing_core = [f for f in core_files if not os.path.exists(os.path.join(DIST_DIR, f))]
-    record_test("Distribution Directory & Infrastructure Manifests", len(missing_core) == 0,
-                f"dist/ contains all core files: {core_files}" if not missing_core else f"Missing in dist: {missing_core}")
+    core_files = [
+        "index.html", "sitemap.xml", "robots.txt", "_headers", "_redirects",
+        "llms.txt", "llms-full.txt",
+        "assets/brand/asabiyyah-mark.png", "assets/brand/asabiyyah-mark-32.png",
+        "assets/brand/asabiyyah-mark-192.png", "assets/brand/apple-touch-icon.png",
+        "assets/brand/asabiyyah-wordmark.png", "assets/brand/asabiyyah-horizontal.png",
+        "assets/brand/og-asabiyyah.png"
+    ]
+    missing_or_empty = [
+        f for f in core_files
+        if not os.path.exists(os.path.join(DIST_DIR, f)) or os.path.getsize(os.path.join(DIST_DIR, f)) == 0
+    ]
+    record_test("Distribution Directory, Brand Assets & AEO Manifests", len(missing_or_empty) == 0,
+                f"dist/ contains all {len(core_files)} required core files, brand PNGs, and llms.txt manifests." if not missing_or_empty else f"Missing or empty in dist: {missing_or_empty}")
 
     # TEST 4: Spin up local test HTTP server on free ephemeral port
     port = find_free_port()
@@ -175,10 +185,14 @@ def run_tests():
             seo_errors.append(f"{path}: Missing OpenGraph tags")
         if 'name="twitter:card"' not in content:
             seo_errors.append(f"{path}: Missing Twitter Card tag")
-    record_test("SEO, OpenGraph & Twitter Card Metadata", len(seo_errors) == 0,
-                "All 7 pages contain complete titles, descriptions, canonicals, OG, and Twitter tags." if not seo_errors else str(seo_errors))
+        if 'href="https://www.asabiyyah.com/llms.txt"' not in content:
+            seo_errors.append(f"{path}: Missing llms.txt alternate link")
+        if 'data-speakable="true"' not in content:
+            seo_errors.append(f"{path}: Missing data-speakable content markers")
+    record_test("SEO, AEO, OpenGraph & Twitter Card Metadata", len(seo_errors) == 0,
+                "All 7 pages contain complete titles, descriptions, canonicals, OG, Twitter, llms.txt, and speakable markup." if not seo_errors else str(seo_errors))
 
-    # TEST 8: Schema.org JSON-LD Structured Data
+    # TEST 8: Schema.org @graph JSON-LD Structured Data
     json_ld_errors = []
     for path, content in page_contents.items():
         matches = re.findall(r'<script type="application/ld\+json">(.*?)</script>', content, re.DOTALL)
@@ -188,14 +202,33 @@ def run_tests():
             for m in matches:
                 try:
                     data = json.loads(m.strip())
-                    if data.get("@context") != "https://schema.org" or data.get("@type") != "Corporation":
-                        json_ld_errors.append(f"{path}: Invalid JSON-LD type ({data.get('@type')})")
-                    if data.get("identifier") != "RC 9918400":
-                        json_ld_errors.append(f"{path}: Incorrect CAC RC identifier in JSON-LD")
+                    if data.get("@context") != "https://schema.org":
+                        json_ld_errors.append(f"{path}: Invalid @context ({data.get('@context')})")
+                    graph = data.get("@graph")
+                    if not isinstance(graph, list):
+                        json_ld_errors.append(f"{path}: Expected @graph array in JSON-LD")
+                        continue
+                    types_present = {node.get("@type") for node in graph if isinstance(node, dict)}
+                    corp_nodes = [n for n in graph if isinstance(n, dict) and n.get("@type") == "Corporation"]
+                    if not corp_nodes or corp_nodes[0].get("identifier") != "RC 9918400":
+                        json_ld_errors.append(f"{path}: Missing/incorrect Corporation RC 9918400 node")
+                    if "WebSite" not in types_present:
+                        json_ld_errors.append(f"{path}: Missing WebSite node")
+                    webpage_nodes = [n for n in graph if isinstance(n, dict) and n.get("@type") in ("WebPage", "AboutPage", "CollectionPage", "ContactPage", "TechArticle")]
+                    if not webpage_nodes or "speakable" not in webpage_nodes[0]:
+                        json_ld_errors.append(f"{path}: Missing WebPage node with speakable spec")
+                    if path != "/" and "BreadcrumbList" not in types_present:
+                        json_ld_errors.append(f"{path}: Missing BreadcrumbList node")
+                    if path in ("/", "/about/", "/services/", "/products/", "/engineering/") and "FAQPage" not in types_present:
+                        json_ld_errors.append(f"{path}: Missing FAQPage node")
+                    if path == "/services/" and "OfferCatalog" not in types_present:
+                        json_ld_errors.append(f"{path}: Missing OfferCatalog Service node")
+                    if path in ("/", "/products/") and "SoftwareApplication" not in types_present:
+                        json_ld_errors.append(f"{path}: Missing SoftwareApplication node")
                 except json.JSONDecodeError as je:
                     json_ld_errors.append(f"{path}: Malformed JSON-LD ({str(je)})")
-    record_test("Schema.org Corporation JSON-LD Structured Data", len(json_ld_errors) == 0,
-                "Valid Corporation JSON-LD parsed on all pages with RC 9918400." if not json_ld_errors else str(json_ld_errors))
+    record_test("Schema.org @graph (Corporation, WebPage Speakable, FAQ, Breadcrumb, Service, SoftwareApp)", len(json_ld_errors) == 0,
+                "Valid linked @graph JSON-LD parsed across all 7 routes with RC 9918400." if not json_ld_errors else str(json_ld_errors))
 
     # TEST 9: Asset Availability & Status
     asset_errors = []
@@ -267,20 +300,54 @@ def run_tests():
     record_test("Cloudflare Edge Security Headers (_headers)", len(headers_errors) == 0,
                 "Includes CSP, HSTS, X-Frame-Options: DENY, and nosniff." if not headers_errors else str(headers_errors))
 
-    # TEST 14: XML Sitemap & Robots.txt Verification
+    # TEST 14: XML Sitemap, Robots.txt & Redirects Verification
     sitemap_errors = []
     sitemap_path = os.path.join(DIST_DIR, "sitemap.xml")
     if not os.path.exists(sitemap_path):
         sitemap_errors.append("Missing sitemap.xml")
     else:
+        import xml.etree.ElementTree as ET
+        try:
+            ET.parse(sitemap_path)
+        except ET.ParseError as xe:
+            sitemap_errors.append(f"Malformed XML in sitemap.xml: {xe}")
         with open(sitemap_path, "r", encoding="utf-8") as f:
             s_content = f.read()
         for r in routes_to_test:
             expected_url = f"https://www.asabiyyah.com{r['path'].rstrip('/')}" if r['path'] != '/' else "https://www.asabiyyah.com/"
             if expected_url not in s_content:
                 sitemap_errors.append(f"Sitemap missing canonical URL: {expected_url}")
-    record_test("XML Sitemap Structure & Canonical Route Coverage", len(sitemap_errors) == 0,
-                "All 7 routes indexed in sitemap.xml with changefreq and priority." if not sitemap_errors else str(sitemap_errors))
+    robots_path = os.path.join(DIST_DIR, "robots.txt")
+    if not os.path.exists(robots_path):
+        sitemap_errors.append("Missing robots.txt")
+    else:
+        with open(robots_path, "r", encoding="utf-8") as f:
+            r_content = f.read()
+        for bot in ["https://www.asabiyyah.com/sitemap.xml", "GPTBot", "ClaudeBot", "PerplexityBot"]:
+            if bot not in r_content:
+                sitemap_errors.append(f"robots.txt missing directive: {bot}")
+    redirects_path = os.path.join(DIST_DIR, "_redirects")
+    with open(redirects_path, "r", encoding="utf-8") as f:
+        red_content = f.read()
+    for red_rule in ["/pilot https://dila-pilot.asabiyyah.com", "/dila-pilot https://dila-pilot.asabiyyah.com"]:
+        if red_rule not in red_content:
+            sitemap_errors.append(f"_redirects missing Dila pilot redirect: {red_rule}")
+    record_test("XML Sitemap, AI-Ready Robots.txt & Dila Pilot Redirects", len(sitemap_errors) == 0,
+                "All 7 routes indexed, AI bots permitted, and Dila pilot redirects configured." if not sitemap_errors else str(sitemap_errors))
+
+    # TEST 15: Refined Logo Integrity & Dila Pilot Portal Redirection Verification
+    brand_pilot_errors = []
+    for path, content in page_contents.items():
+        if "headerGrad" in content or "headerGold" in content or "abumusab.dev" in content:
+            brand_pilot_errors.append(f"{path}: Stale gradient SVG or non-Asabiyyah domain detected")
+        if "/assets/brand/asabiyyah-mark.png" not in content:
+            brand_pilot_errors.append(f"{path}: Missing refined original brand mark (/assets/brand/asabiyyah-mark.png)")
+    for pilot_path in ["/", "/products/", "/contact/"]:
+        p_html = page_contents.get(pilot_path, "")
+        if "https://dila-pilot.asabiyyah.com" not in p_html:
+            brand_pilot_errors.append(f"{pilot_path}: Missing https://dila-pilot.asabiyyah.com link")
+    record_test("Original Brand Logo Fidelity & Dila Pilot Redirect Integration", len(brand_pilot_errors) == 0,
+                "Refined original logo active across all pages and all pilot requests target https://dila-pilot.asabiyyah.com." if not brand_pilot_errors else str(brand_pilot_errors))
 
     # Shutdown server
     server.shutdown()
@@ -295,7 +362,7 @@ def run_tests():
     print("=" * 70)
 
     if total_passed == total_tests:
-        print("\n [✓] ALL 14 LOCAL TESTS PASSED WITH 100% SUCCESS.")
+        print(f"\n [✓] ALL {total_tests} LOCAL TESTS PASSED WITH 100% SUCCESS.")
         print(" [✓] Website is production-ready for Cloudflare Pages deployment.\n")
         return 0
     else:

@@ -32,7 +32,8 @@
     ],
     "target_audience": "Group organizers, registered Multi-Purpose Cooperative Societies, market trade unions, and civil servant savings circles.",
     "cta_text": "Request Pilot Access",
-    "cta_link": "/contact?type=dila-pilot",
+    "cta_link": "https://dila-pilot.asabiyyah.com",
+    "cta_external": true,
     "logo_asset": "/assets/products/dila/dila_primary_asabiyyah.svg",
     "icon_asset": "/assets/products/dila/dila_symbol_asabiyyah_navy.svg"
   },

@@ -12,15 +12,15 @@ def render_footer(company_data=None):
           
           <!-- Column 1: Brand & Philosophy (2 Cols wide on desktop) -->
           <div class="lg:col-span-2">
-            <div class="flex items-center gap-3 mb-4">
-              <svg class="w-9 h-9" viewBox="0 0 100 100" fill="none">
-                <circle cx="50" cy="50" r="42" stroke="#2563EB" stroke-width="4" opacity="0.6"/>
-                <path d="M50 8 C26.8 8 8 26.8 8 50 C8 73.2 26.8 92 50 92 C67.5 92 82.5 81.2 88.7 65.8 C80.6 75.8 68.3 82.2 54.5 82.2 C36.8 82.2 22.5 67.9 22.5 50.2 C22.5 32.5 36.8 18.2 54.5 18.2 C61.5 18.2 68 20.5 73.3 24.3 C66.5 14.2 58.8 8 50 8 Z" fill="#2563EB"/>
-                <path d="M56 32 C47.7 32 41 38.7 41 47 C41 55.3 47.7 62 56 62 C61.8 62 66.8 58.7 69.3 53.9 C65.9 56.3 61.7 57.7 57.2 57.7 C50.2 57.7 44.5 52 44.5 45 C44.5 38 50.2 32.3 57.2 32.3 C60.4 32.3 63.3 33.5 65.6 35.5 C62.8 33.3 59.6 32 56 32 Z" fill="#C8960C"/>
-              </svg>
+            <div class="flex items-center gap-3.5 mb-4">
+              <div class="w-11 h-11 rounded-full bg-white p-1.5 shadow-sm ring-1 ring-white/20 flex items-center justify-center shrink-0">
+                <img src="/assets/brand/asabiyyah-mark.png" alt="Asabiyyah Technologies Ltd Emblem" width="36" height="36" class="w-full h-full object-contain">
+              </div>
               <div>
-                <span class="font-extrabold text-lg text-white tracking-wider block font-display leading-tight">ASABIYYAH</span>
-                <span class="text-[10px] tracking-widest font-bold text-[#C8960C] uppercase block">Technologies Ltd</span>
+                <span class="font-extrabold text-lg text-white tracking-[0.18em] block font-display leading-tight">ASABIYYAH</span>
+                <span class="text-[10px] tracking-[0.22em] font-bold uppercase block mt-0.5">
+                  <span class="text-[#C8960C]">TECHNOLOGIES</span> <span class="text-slate-200">LTD</span>
+                </span>
               </div>
             </div>
             
@@ -60,8 +60,9 @@ def render_footer(company_data=None):
             <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Products & Projects</h4>
             <ul class="space-y-2.5 text-sm">
               <li><a href="/products#dila" class="text-slate-400 hover:text-white transition-colors flex items-center justify-between">Dila Platform <span class="text-[10px] bg-amber-950/80 text-amber-300 border border-amber-800 px-1.5 py-0.5 rounded">Pilot</span></a></li>
+              <li><a href="https://dila-pilot.asabiyyah.com" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-200 transition-colors flex items-center gap-1.5 font-medium"><span>Dila Pilot Portal</span><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a></li>
               <li><a href="/products#amana-shield" class="text-slate-400 hover:text-white transition-colors flex items-center justify-between">AMANA SHIELD <span class="text-[10px] bg-emerald-950/80 text-emerald-300 border border-emerald-800 px-1.5 py-0.5 rounded">API</span></a></li>
-              <li><a href="/products#classgpt" class="text-slate-400 hover:text-white transition-colors flex items-center justify-between">ClassGPT-N <span class="text-[10px] bg-blue-950/80 text-blue-300 border border-blue-800 px-1.5 py-0.5 rounded">R&amp;D</span></a></li>
+              <li><a href="/products#classgpt-n" class="text-slate-400 hover:text-white transition-colors flex items-center justify-between">ClassGPT-N <span class="text-[10px] bg-blue-950/80 text-blue-300 border border-blue-800 px-1.5 py-0.5 rounded">R&amp;D</span></a></li>
               <li><a href="/engineering" class="text-slate-400 hover:text-white transition-colors">System Architecture Specs</a></li>
             </ul>
           </div>

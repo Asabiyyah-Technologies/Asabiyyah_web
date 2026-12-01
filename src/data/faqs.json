@@ -1,0 +1,92 @@
+{
+  "home": [
+    {
+      "question": "What does Asabiyyah Technologies Ltd do?",
+      "answer": "Asabiyyah Technologies Ltd (RC 9918400) is an African software and systems engineering company registered in Nigeria under CAMA 2020. It builds custom enterprise software, grounded applied AI systems, double-entry ledger automation, and offline-first digital infrastructure for businesses, cooperatives, and civic institutions."
+    },
+    {
+      "question": "What commercial engineering services does Asabiyyah Technologies Ltd offer?",
+      "answer": "Asabiyyah operates four commercial engineering practices: Custom Enterprise Software Engineering (React, TypeScript, Flutter, FastAPI, NestJS), Applied AI and Intelligent Systems (curated RAG and local quantized LLMs), Business Process Automation and Digital Ledgers, and Data Engineering and Resilient Infrastructure."
+    },
+    {
+      "question": "Is Dila a bank, lender, or deposit-taking institution?",
+      "answer": "No. Dila operates strictly as a pure software infrastructure platform built by Asabiyyah Technologies Ltd for double-entry record-keeping and cooperative group scheduling. Dila does not hold or custody deposits, extend loans, or act as a bank; settlements route through CBN-licensed commercial banks and regulated payment providers."
+    },
+    {
+      "question": "How can a cooperative or savings organizer request access to the Dila pilot?",
+      "answer": "Group organizers, trade unions, and registered cooperatives can apply directly for Dila Closed-Cohort Alpha Pilot access through the dedicated pilot portal at https://dila-pilot.asabiyyah.com.",
+      "action_label": "Open Dila Pilot Portal",
+      "action_url": "https://dila-pilot.asabiyyah.com"
+    },
+    {
+      "question": "Where is Asabiyyah Technologies Ltd registered and located?",
+      "answer": "Asabiyyah Technologies Ltd is registered with Nigeria's Corporate Affairs Commission (RC 9918400, TIN 2621713612761) with its head office at 2, Kunya - B Mutum Road, Babura Town, Jigawa State (732104), supported by engineering and operational desks in Jos, Kano, and Abuja."
+    },
+    {
+      "question": "Who founded Asabiyyah Technologies Ltd?",
+      "answer": "Asabiyyah Technologies Ltd was co-founded with equal 33.33% equity by Muhammad Auwal Aliyu (CEO, First Class B.Sc. Computer Science, FUTB), Sulaiman Sabo (CTO, Full-Stack Software Architect), and Mahmud Rabiu Zakariyya (COO, Field Operations Director)."
+    }
+  ],
+  "about": [
+    {
+      "question": "What does the name 'Asabiyyah represent?",
+      "answer": "Derived from the 14th-century scholar Ibn Khaldun's concept of 'Asabiyyah (social cohesion and collective solidarity), the company's philosophy holds that software should reinforce natural community trust through code-enforced transparency and balanced ledgers rather than extractive opacity."
+    },
+    {
+      "question": "What are the statutory registration details of Asabiyyah Technologies Ltd?",
+      "answer": "Asabiyyah Technologies Ltd is incorporated under Nigeria's Companies and Allied Matters Act 2020 (CAMA 2020) as a Private Company Limited by Shares with registration number RC 9918400, TIN 2621713612761, incorporated October 7, 2026, and authorized share capital of ₦5,000,000.00."
+    },
+    {
+      "question": "Where do Asabiyyah's engineering and operational teams operate?",
+      "answer": "Alongside its statutory corporate headquarters in Babura Town, Jigawa State, Asabiyyah maintains a systems engineering lab in Jos (Plateau State), a commercial operations hub in Kano Municipal (Kano State), and an institutional liaison desk in Abuja, FCT."
+    }
+  ],
+  "services": [
+    {
+      "question": "How does Asabiyyah prevent AI hallucinations in enterprise and civic deployments?",
+      "answer": "Asabiyyah grounds AI outputs using PostgreSQL tsvector lexical-semantic RAG against verified knowledge bases, isolates untrusted inputs with cryptographic prompt nonces, and enforces strict epistemic abstention so models return UNVERIFIED when authoritative evidence is absent."
+    },
+    {
+      "question": "How does Asabiyyah architect software for low-connectivity regions?",
+      "answer": "Every field client writes transactions immediately to an embedded local SQLite database inside ACID transactions and appends to a monotonic sync queue, asynchronously reconciling deltas with central PostgreSQL servers whenever 2G, 3G, 4G, or Wi-Fi returns."
+    },
+    {
+      "question": "What commercial engagement models does Asabiyyah provide?",
+      "answer": "Asabiyyah offers three contractually governed models: Milestone-Governed Engineering for fixed-scope builds, Dedicated Systems Pods for ongoing senior engineering capacity, and independent Architecture and Security Audits covering performance, NDPR compliance, and offline resilience."
+    }
+  ],
+  "products": [
+    {
+      "question": "How does Dila support rotating savings (Adashe, Esusu, Ajo) without holding funds?",
+      "answer": "Dila equips cooperative administrators with a relational double-entry ledger, algorithmic rotation schedules, and printable high-contrast QR collection cards to reconcile physical cash or commercial bank transfers while keeping all funds strictly outside Asabiyyah's custody."
+    },
+    {
+      "question": "Where do organizations apply for the Dila pilot program?",
+      "answer": "Prospective cooperatives, market associations, and group organizers apply directly at the Dila pilot onboarding portal: https://dila-pilot.asabiyyah.com.",
+      "action_label": "Apply at dila-pilot.asabiyyah.com",
+      "action_url": "https://dila-pilot.asabiyyah.com"
+    },
+    {
+      "question": "What is AMANA SHIELD and how does it verify suspicious messages?",
+      "answer": "Developed for the AI4Elections 2026 civic initiative, AMANA SHIELD is a functional backend intelligence engine combining WhatsApp Cloud API intake, procedural RAG against official registries, and DNS/RDAP domain risk analysis to deliver bilingual advisories in English and Hausa."
+    },
+    {
+      "question": "What is the current development status of ClassGPT-N?",
+      "answer": "ClassGPT-N is a demonstrated applied AI research prototype that runs quantized Qwen 2.5B models locally alongside N-ATLAS Hausa speech recognition and Nigerian curriculum-grounded RAG, eliminating the need for cloud GPUs or continuous broadband in classrooms."
+    }
+  ],
+  "engineering": [
+    {
+      "question": "How does Asabiyyah's SQLite-to-PostgreSQL edge synchronization avoid data collisions?",
+      "answer": "Financial and operational records are stored as immutable, append-only ledger entries tagged with client monotonic sequence IDs rather than in-place row overwrites, allowing idempotent server ingestion without balance conflicts after offline intervals."
+    },
+    {
+      "question": "How are double-entry accounting invariants enforced in Asabiyyah ledger systems?",
+      "answer": "Relational database constraints and PL/pgSQL verification triggers require that the sum of all debit entries equals the sum of all credit entries for every transaction ID, while prohibiting historical row updates or deletions in favor of explicit compensating entries."
+    },
+    {
+      "question": "What core technology stack powers Asabiyyah production systems?",
+      "answer": "Asabiyyah builds web interfaces in React, TypeScript, and Tailwind CSS; mobile apps in Flutter; APIs in Python FastAPI and NestJS; persistence in PostgreSQL 16 and SQLite 3; and deployments using hardened Docker containers, Caddy TLS, and Cloudflare Pages edge networks."
+    }
+  ]
+}

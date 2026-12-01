@@ -5,12 +5,30 @@ Renders deep-dive architectural specifications, technical diagrams, and technolo
 from src.components.seo import render_head
 from src.components.header import render_header
 from src.components.footer import render_footer
+from src.components.breadcrumbs import render_breadcrumbs, build_breadcrumb_schema
+from src.components.faq_section import render_faq_section, build_faq_schema
 
-def render_engineering_page(company_data):
+def render_engineering_page(company_data, faqs_data=None):
+    engineering_faqs = (faqs_data or {}).get("engineering", [])
+    faq_html = render_faq_section(engineering_faqs, section_bg="bg-white")
+
+    breadcrumb_items = [
+        {"name": "Home", "href": "/"},
+        {"name": "System Architecture", "href": "/engineering"}
+    ]
+    breadcrumbs_html = render_breadcrumbs(breadcrumb_items)
+
+    extra_nodes = [build_breadcrumb_schema(breadcrumb_items, "/engineering")]
+    faq_schema = build_faq_schema(engineering_faqs)
+    if faq_schema:
+        extra_nodes.append(faq_schema)
+
     head_html = render_head(
-        title="Engineering Architecture & System Specifications",
-        description="Deep-dive into Asabiyyah's architectural specifications: offline-first SQLite synchronization, grounded AI uncertainty abstention, and double-entry ledger logic.",
-        canonical_path="/engineering"
+        title="Engineering Architecture & Specifications | Asabiyyah Technologies Ltd",
+        description="System architecture specs for Asabiyyah Technologies Ltd: offline-first SQLite sync, grounded AI uncertainty abstention, and double-entry SQL schemas.",
+        canonical_path="/engineering",
+        page_type="TechArticle",
+        extra_graph_nodes=extra_nodes
     )
 
     header_html = render_header(active_route="/engineering", company_data=company_data)
@@ -27,14 +45,15 @@ def render_engineering_page(company_data):
     <section class="bg-gradient-to-b from-slate-50 to-white py-16 sm:py-24 border-b border-slate-100">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
+          {breadcrumbs_html}
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold mb-4 border border-slate-200">
             <span>Technical Deep Dive</span>
           </div>
           <h1 class="text-4xl sm:text-5xl font-extrabold text-[#0A192F] font-display tracking-tight mb-6">
             System Architecture Specifications
           </h1>
-          <p class="text-lg text-slate-600 leading-relaxed">
-            A transparent examination of the architectural patterns, algorithmic guardrails, and data structures engineered by Asabiyyah Technologies Ltd.
+          <p class="text-lg text-slate-600 leading-relaxed" data-speakable="true">
+            A transparent examination of the offline-first synchronization protocols, deterministic AI safety guardrails, and double-entry relational schemas engineered by Asabiyyah Technologies Ltd.
           </p>
         </div>
       </div>
@@ -294,10 +313,10 @@ $$ LANGUAGE plpgsql;</code></pre>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
-            <h4 class="text-sm font-bold text-[#0A192F] mb-3 flex items-center gap-2">
+            <h3 class="text-sm font-bold text-[#0A192F] mb-3 flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-blue-600"></span>
               Frontend &amp; Client Systems
-            </h4>
+            </h3>
             <ul class="space-y-2 text-xs text-slate-600">
               <li><strong class="text-slate-800">React 18 &amp; Next.js:</strong> Component architectures &amp; statically generated portals</li>
               <li><strong class="text-slate-800">TypeScript:</strong> Strict compile-time typing across web applications</li>
@@ -307,10 +326,10 @@ $$ LANGUAGE plpgsql;</code></pre>
           </div>
 
           <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
-            <h4 class="text-sm font-bold text-[#0A192F] mb-3 flex items-center gap-2">
+            <h3 class="text-sm font-bold text-[#0A192F] mb-3 flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
               Backend APIs &amp; Services
-            </h4>
+            </h3>
             <ul class="space-y-2 text-xs text-slate-600">
               <li><strong class="text-slate-800">FastAPI &amp; Python 3:</strong> High-performance async microservices with OpenAPI schemas</li>
               <li><strong class="text-slate-800">NestJS &amp; Node.js:</strong> Enterprise modular backend service architectures</li>
@@ -320,10 +339,10 @@ $$ LANGUAGE plpgsql;</code></pre>
           </div>
 
           <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
-            <h4 class="text-sm font-bold text-[#0A192F] mb-3 flex items-center gap-2">
+            <h3 class="text-sm font-bold text-[#0A192F] mb-3 flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-amber-600"></span>
               Applied AI &amp; NLP
-            </h4>
+            </h3>
             <ul class="space-y-2 text-xs text-slate-600">
               <li><strong class="text-slate-800">Quantized LLMs (Qwen 2.5B):</strong> 4-bit local edge inference for resource-constrained setups</li>
               <li><strong class="text-slate-800">PostgreSQL tsvector:</strong> Hybrid lexical and semantic retrieval pipelines</li>
@@ -333,10 +352,10 @@ $$ LANGUAGE plpgsql;</code></pre>
           </div>
 
           <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
-            <h4 class="text-sm font-bold text-[#0A192F] mb-3 flex items-center gap-2">
+            <h3 class="text-sm font-bold text-[#0A192F] mb-3 flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-purple-600"></span>
               Databases &amp; Persistence
-            </h4>
+            </h3>
             <ul class="space-y-2 text-xs text-slate-600">
               <li><strong class="text-slate-800">PostgreSQL 16:</strong> Primary relational storage with strict foreign key constraints</li>
               <li><strong class="text-slate-800">SQLite 3:</strong> Embedded local client persistence with WAL mode enabled</li>
@@ -346,10 +365,10 @@ $$ LANGUAGE plpgsql;</code></pre>
           </div>
 
           <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
-            <h4 class="text-sm font-bold text-[#0A192F] mb-3 flex items-center gap-2">
+            <h3 class="text-sm font-bold text-[#0A192F] mb-3 flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-rose-600"></span>
               Infrastructure &amp; Edge
-            </h4>
+            </h3>
             <ul class="space-y-2 text-xs text-slate-600">
               <li><strong class="text-slate-800">Docker &amp; Compose:</strong> Hardened, reproducible multi-stage container builds</li>
               <li><strong class="text-slate-800">Caddy Server:</strong> Automated TLS certificate management via Let's Encrypt</li>
@@ -359,10 +378,10 @@ $$ LANGUAGE plpgsql;</code></pre>
           </div>
 
           <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
-            <h4 class="text-sm font-bold text-[#0A192F] mb-3 flex items-center gap-2">
+            <h3 class="text-sm font-bold text-[#0A192F] mb-3 flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-cyan-600"></span>
               Security &amp; Governance
-            </h4>
+            </h3>
             <ul class="space-y-2 text-xs text-slate-600">
               <li><strong class="text-slate-800">HMAC-SHA256:</strong> Cryptographic webhook signature verification</li>
               <li><strong class="text-slate-800">Automated PII Redaction:</strong> NDPR-compliant log scrubbing of sensitive user data</li>
@@ -374,10 +393,12 @@ $$ LANGUAGE plpgsql;</code></pre>
       </div>
     </section>
 
+    {faq_html}
+
     <!-- BOTTOM CTA BANNER -->
     <section class="py-16 bg-[#0A192F] text-white">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h3 class="text-2xl sm:text-3xl font-extrabold font-display mb-4">Discuss Systems Architecture with Our Engineering Team</h3>
+        <h2 class="text-2xl sm:text-3xl font-extrabold font-display mb-4">Discuss Systems Architecture with Our Engineering Team</h2>
         <p class="text-slate-300 text-sm max-w-xl mx-auto mb-8">
           Whether you need an offline-first mobile app, a double-entry ledger integration, or a secure RAG pipeline, we are ready to review your technical specs.
         </p>

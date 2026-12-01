@@ -1,26 +1,55 @@
 """
-SEO & Head Metadata Component
-Generates optimized meta tags, Open Graph, Twitter cards, and Schema.org JSON-LD.
+SEO, AEO & Head Metadata Component
+Generates search- and answer-engine optimized meta tags, Open Graph, Twitter cards,
+refined brand favicons, AI-discovery links (llms.txt), and linked Schema.org @graph JSON-LD.
 """
+import html as html_lib
 import json
 
-def render_head(title="Building Technology That Matters", description="", canonical_path="/", json_ld=None):
-    base_url = "https://www.asabiyyah.com"
-    full_url = f"{base_url}{canonical_path}" if canonical_path != "/" else base_url
-    full_title = f"{title} | Asabiyyah Technologies Ltd" if title != "Asabiyyah Technologies Ltd" else title
-    og_image = f"{base_url}/assets/brand/og-asabiyyah.png"
 
-    default_json_ld = {
-        "@context": "https://schema.org",
+def build_organization_node(base_url="https://www.asabiyyah.com"):
+    return {
         "@type": "Corporation",
+        "@id": f"{base_url}/#organization",
         "name": "Asabiyyah Technologies Ltd",
+        "legalName": "ASABIYYAH TECHNOLOGIES LTD",
         "alternateName": "Asabiyyah",
-        "url": base_url,
-        "logo": f"{base_url}/assets/brand/asabiyyah-logo-master.png",
-        "description": "African technology company engineering high-integrity software, intelligent systems, and resilient digital infrastructure.",
+        "slogan": "Building Technology That Matters.",
+        "url": f"{base_url}/",
+        "logo": {
+            "@type": "ImageObject",
+            "@id": f"{base_url}/#logo",
+            "url": f"{base_url}/assets/brand/asabiyyah-horizontal.png",
+            "contentUrl": f"{base_url}/assets/brand/asabiyyah-horizontal.png",
+            "width": 940,
+            "height": 240,
+            "caption": "Asabiyyah Technologies Ltd Corporate Logo"
+        },
+        "image": f"{base_url}/assets/brand/og-asabiyyah.png",
+        "description": (
+            "African technology and software engineering house incorporated in Nigeria under CAMA 2020 "
+            "(RC 9918400), building custom enterprise software, grounded applied AI systems, double-entry "
+            "process automation ledgers, and offline-first digital infrastructure."
+        ),
         "foundingDate": "2026-10-07",
         "identifier": "RC 9918400",
         "taxID": "2621713612761",
+        "sameAs": [
+            "https://github.com/Asabiyyah-Technologies"
+        ],
+        "knowsAbout": [
+            "Custom Enterprise Software Engineering",
+            "Applied Artificial Intelligence",
+            "Retrieval-Augmented Generation (RAG)",
+            "Double-Entry Cooperative Ledger Software",
+            "Offline-First SQLite to PostgreSQL Synchronization",
+            "Nigerian Civic Scam and Phishing Detection",
+            "Hausa Speech Recognition and Local Edge LLMs"
+        ],
+        "areaServed": [
+            {"@type": "Country", "name": "Nigeria"},
+            {"@type": "Place", "name": "Africa"}
+        ],
         "address": {
             "@type": "PostalAddress",
             "streetAddress": "2, Kunya - B Mutum Road",
@@ -29,6 +58,27 @@ def render_head(title="Building Technology That Matters", description="", canoni
             "postalCode": "732104",
             "addressCountry": "NG"
         },
+        "founder": [
+            {
+                "@type": "Person",
+                "name": "Muhammad Auwal Aliyu",
+                "jobTitle": "Co-Founder & Chief Executive Officer (CEO)",
+                "sameAs": [
+                    "https://github.com/MaAbumusAb",
+                    "https://www.linkedin.com/in/muhammad-auwal-aliyu"
+                ]
+            },
+            {
+                "@type": "Person",
+                "name": "Sulaiman Sabo",
+                "jobTitle": "Co-Founder & Chief Technology Officer (CTO)"
+            },
+            {
+                "@type": "Person",
+                "name": "Mahmud Rabiu Zakariyya",
+                "jobTitle": "Co-Founder & Chief Operating Officer (COO)"
+            }
+        ],
         "contactPoint": {
             "@type": "ContactPoint",
             "telephone": "+2348064753943",
@@ -39,34 +89,121 @@ def render_head(title="Building Technology That Matters", description="", canoni
         }
     }
 
-    active_json_ld = json_ld if json_ld else default_json_ld
-    json_ld_string = json.dumps(active_json_ld, indent=2)
+
+def render_head(
+    title="Building Technology That Matters",
+    description="",
+    canonical_path="/",
+    page_type="WebPage",
+    json_ld=None,
+    extra_graph_nodes=None,
+    keywords=""
+):
+    base_url = "https://www.asabiyyah.com"
+    normalized_path = "/" if canonical_path in ("", "/") else canonical_path.rstrip("/")
+    full_url = f"{base_url}/" if normalized_path == "/" else f"{base_url}{normalized_path}"
+    full_title = (
+        title
+        if "Asabiyyah Technologies Ltd" in title
+        else f"{title} | Asabiyyah Technologies Ltd"
+    )
+    og_image = f"{base_url}/assets/brand/og-asabiyyah.png"
+
+    esc_title = html_lib.escape(full_title, quote=True)
+    esc_desc = html_lib.escape(description, quote=True)
+    esc_keywords = html_lib.escape(
+        keywords
+        or "Asabiyyah Technologies Ltd, African software engineering, custom enterprise software Nigeria, applied AI RAG, offline-first systems, Dila Adashe software, AMANA SHIELD, ClassGPT-N",
+        quote=True,
+    )
+
+    if json_ld is not None:
+        active_json_ld = json_ld
+    else:
+        graph_nodes = [
+            build_organization_node(base_url),
+            {
+                "@type": "WebSite",
+                "@id": f"{base_url}/#website",
+                "url": f"{base_url}/",
+                "name": "Asabiyyah Technologies Ltd",
+                "alternateName": "Asabiyyah",
+                "inLanguage": "en",
+                "publisher": {"@id": f"{base_url}/#organization"}
+            },
+            {
+                "@type": page_type,
+                "@id": f"{full_url}#webpage",
+                "url": full_url,
+                "name": full_title,
+                "description": description,
+                "inLanguage": "en",
+                "isPartOf": {"@id": f"{base_url}/#website"},
+                "about": {"@id": f"{base_url}/#organization"},
+                "primaryImageOfPage": {
+                    "@type": "ImageObject",
+                    "url": og_image,
+                    "width": 1200,
+                    "height": 630
+                },
+                "speakable": {
+                    "@type": "SpeakableSpecification",
+                    "cssSelector": ["h1", "[data-speakable='true']"]
+                }
+            }
+        ]
+        if extra_graph_nodes:
+            for node in extra_graph_nodes:
+                if node:
+                    graph_nodes.append(node)
+
+        active_json_ld = {
+            "@context": "https://schema.org",
+            "@graph": graph_nodes
+        }
+
+    json_ld_string = json.dumps(active_json_ld, indent=2, ensure_ascii=False)
 
     return f"""<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{full_title}</title>
-  <meta name="description" content="{description}">
+  <title>{esc_title}</title>
+  <meta name="description" content="{esc_desc}">
+  <meta name="keywords" content="{esc_keywords}">
+  <meta name="author" content="Asabiyyah Technologies Ltd">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#0A192F">
+  <meta name="geo.region" content="NG-JI">
+  <meta name="geo.placename" content="Babura, Jigawa State, Nigeria">
   <link rel="canonical" href="{full_url}">
+  <link rel="alternate" type="text/plain" href="{base_url}/llms.txt" title="LLMs.txt — AI-Readable Corporate Summary">
 
   <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_NG">
   <meta property="og:url" content="{full_url}">
-  <meta property="og:title" content="{full_title}">
-  <meta property="og:description" content="{description}">
+  <meta property="og:title" content="{esc_title}">
+  <meta property="og:description" content="{esc_desc}">
   <meta property="og:image" content="{og_image}">
+  <meta property="og:image:url" content="{og_image}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Asabiyyah Technologies Ltd — Building Technology That Matters">
   <meta property="og:site_name" content="Asabiyyah Technologies Ltd">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="{full_url}">
-  <meta name="twitter:title" content="{full_title}">
-  <meta name="twitter:description" content="{description}">
+  <meta name="twitter:title" content="{esc_title}">
+  <meta name="twitter:description" content="{esc_desc}">
   <meta name="twitter:image" content="{og_image}">
+  <meta name="twitter:image:alt" content="Asabiyyah Technologies Ltd — Building Technology That Matters">
 
-  <!-- Favicons -->
-  <link rel="icon" type="image/svg+xml" href="/assets/brand/asabiyyah-mark.svg">
-  <link rel="apple-touch-icon" href="/assets/brand/asabiyyah-logo-master.png">
+  <!-- Refined Brand Favicons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/asabiyyah-mark-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/asabiyyah-mark-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
 
   <!-- Typography: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -143,7 +280,7 @@ def render_head(title="Building Technology That Matters", description="", canoni
     }}
   </style>
 
-  <!-- Schema.org JSON-LD Structured Data -->
+  <!-- Schema.org @graph Structured Data (SEO + AEO) -->
   <script type="application/ld+json">
 {json_ld_string}
   </script>

@@ -6,12 +6,21 @@ from src.components.seo import render_head
 from src.components.header import render_header
 from src.components.footer import render_footer
 from src.components.disclaimer_box import render_disclaimer_box
+from src.components.breadcrumbs import render_breadcrumbs, build_breadcrumb_schema
 
 def render_legal_page(company_data):
+    breadcrumb_items = [
+        {"name": "Home", "href": "/"},
+        {"name": "Legal Disclosures", "href": "/legal"}
+    ]
+    breadcrumbs_html = render_breadcrumbs(breadcrumb_items)
+
     head_html = render_head(
-        title="Legal Disclosures, NDPR Privacy & Disclaimers",
-        description="Official statutory registration records, Nigeria Data Protection Regulation (NDPR) privacy statements, and financial technology disclaimers for Asabiyyah Technologies Ltd.",
-        canonical_path="/legal"
+        title="Legal Disclosures, NDPR Privacy & Disclaimers | Asabiyyah Technologies Ltd",
+        description="Official CAC RC 9918400 registration records, Nigeria Data Protection Act (NDPA/NDPR) privacy commitments, and Dila non-custodial software disclaimers.",
+        canonical_path="/legal",
+        page_type="WebPage",
+        extra_graph_nodes=[build_breadcrumb_schema(breadcrumb_items, "/legal")]
     )
 
     header_html = render_header(active_route="/legal", company_data=company_data)
@@ -28,14 +37,15 @@ def render_legal_page(company_data):
     <section class="bg-gradient-to-b from-slate-50 to-white py-16 sm:py-24 border-b border-slate-100">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
+          {breadcrumbs_html}
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold mb-4 border border-slate-200">
             <span>Statutory Governance</span>
           </div>
           <h1 class="text-4xl sm:text-5xl font-extrabold text-[#0A192F] font-display tracking-tight mb-6">
             Legal Disclosures &amp; Policies
           </h1>
-          <p class="text-lg text-slate-600 leading-relaxed">
-            Statutory registration records, privacy protections under the Nigeria Data Protection Act, and strict regulatory boundaries governing our software systems.
+          <p class="text-lg text-slate-600 leading-relaxed" data-speakable="true">
+            Statutory CAC CAMA 2020 registration records (RC 9918400), data protection commitments under the Nigeria Data Protection Act, and non-custodial software boundary disclaimers governing Asabiyyah Technologies Ltd.
           </p>
         </div>
       </div>
@@ -96,7 +106,7 @@ def render_legal_page(company_data):
           </div>
 
           <div class="prose text-slate-600 text-sm sm:text-base leading-relaxed space-y-4">
-            <p>
+            <p data-speakable="true">
               Asabiyyah Technologies Ltd is an enterprise software engineering company. The company is <strong>NOT</strong> a bank, microfinance institution, deposit-taking entity, payment service provider, or custodial wallet operator.
             </p>
             <p>
@@ -121,7 +131,7 @@ def render_legal_page(company_data):
             <p>
               Asabiyyah Technologies Ltd complies with the <strong>Nigeria Data Protection Regulation 2019 (NDPR)</strong> and the <strong>Nigeria Data Protection Act 2023 (NDPA)</strong>. We treat the privacy and confidentiality of client data as fundamental engineering requirements.
             </p>
-            <h4 class="font-bold text-slate-900 text-base">Key Privacy Commitments:</h4>
+            <h3 class="font-bold text-slate-900 text-base">Key Privacy Commitments:</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4">
               <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
                 <strong class="text-slate-900 block text-sm mb-1">Data Minimization</strong>
@@ -192,7 +202,7 @@ def render_legal_page(company_data):
     <!-- BOTTOM CTA BANNER -->
     <section class="py-16 bg-[#0A192F] text-white">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h3 class="text-2xl font-extrabold font-display mb-3">Statutory Legal &amp; Compliance Inquiries</h3>
+        <h2 class="text-2xl font-extrabold font-display mb-3">Statutory Legal &amp; Compliance Inquiries</h2>
         <p class="text-slate-300 text-xs sm:text-sm max-w-xl mx-auto mb-6">
           For corporate verification, institutional contracts, or data protection questions, reach our compliance desk.
         </p>

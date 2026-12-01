@@ -77,10 +77,12 @@ def run_qa_audit():
         h3s = re.findall(r'<h3[^>]*>(.*?)</h3>', html, re.DOTALL)
         h4s = re.findall(r'<h4[^>]*>(.*?)</h4>', html, re.DOTALL)
         single_h1 = (len(h1s) == 1)
-        print(f"  • {name:<12} | H1s: {len(h1s)} | H2s: {len(h2s)} | H3s: {len(h3s)} | H4s: {len(h4s)} -> [{'PASS' if single_h1 else 'FAIL'}]")
+        has_h2 = (len(h2s) >= 1)
+        heading_ok = single_h1 and has_h2
+        print(f"  • {name:<12} | H1s: {len(h1s)} | H2s: {len(h2s)} | H3s: {len(h3s)} | H4s: {len(h4s)} -> [{'PASS' if heading_ok else 'FAIL'}]")
         heading_results.append({
             "page": name, "h1_count": len(h1s), "h2_count": len(h2s),
-            "h3_count": len(h3s), "h4_count": len(h4s), "single_h1": single_h1
+            "h3_count": len(h3s), "h4_count": len(h4s), "single_h1": single_h1, "has_h2": has_h2
         })
     audit_summary["headings"] = heading_results
 
@@ -185,9 +187,17 @@ def run_qa_audit():
     audit_summary["form_labels"] = {"unlabeled_count": len(unlabeled)}
 
     print("\n" + "=" * 70)
-    print(" QA & SECURITY AUDIT EXECUTION COMPLETE")
+    all_headings_ok = all(h["single_h1"] and h["has_h2"] for h in audit_summary["headings"])
+    all_ok = (
+        all_headings_ok
+        and audit_summary["external_links"]["secure"]
+        and audit_summary["secrets"]["exposed_count"] == 0
+        and audit_summary["form_labels"]["unlabeled_count"] == 0
+    )
+    print(f" QA & SECURITY AUDIT EXECUTION COMPLETE -> {'ALL CHECKS PASSED' if all_ok else 'ISSUES FOUND'}")
     print("=" * 70)
-    return audit_summary
+    return audit_summary, all_ok
 
 if __name__ == "__main__":
-    run_qa_audit()
+    _, ok = run_qa_audit()
+    sys.exit(0 if ok else 1)

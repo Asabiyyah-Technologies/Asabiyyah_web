@@ -6,15 +6,44 @@ from src.components.seo import render_head
 from src.components.header import render_header
 from src.components.footer import render_footer
 from src.components.product_card import render_product_card
+from src.components.breadcrumbs import render_breadcrumbs, build_breadcrumb_schema
+from src.components.faq_section import render_faq_section, build_faq_schema
 
-def render_products_page(company_data, products_data):
+def render_products_page(company_data, products_data, faqs_data=None):
     # Product Cards
     products_html = "\n".join([render_product_card(p, featured=True) for p in products_data])
+    products_faqs = (faqs_data or {}).get("products", [])
+    faq_html = render_faq_section(products_faqs, section_bg="bg-white")
+
+    breadcrumb_items = [
+        {"name": "Home", "href": "/"},
+        {"name": "Products & Initiatives", "href": "/products"}
+    ]
+    breadcrumbs_html = render_breadcrumbs(breadcrumb_items)
+
+    base_url = "https://www.asabiyyah.com"
+    extra_nodes = [build_breadcrumb_schema(breadcrumb_items, "/products")]
+    for p in products_data:
+        app_url = p["cta_link"] if p["cta_link"].startswith("http") else f"{base_url}/products#{p['slug']}"
+        extra_nodes.append({
+            "@type": "SoftwareApplication",
+            "name": p["full_title"],
+            "applicationCategory": p["category_badge"],
+            "operatingSystem": "Web, Android, iOS, Cross-Platform",
+            "url": app_url,
+            "description": p["description"],
+            "creator": {"@id": f"{base_url}/#organization"}
+        })
+    faq_schema = build_faq_schema(products_faqs)
+    if faq_schema:
+        extra_nodes.append(faq_schema)
 
     head_html = render_head(
-        title="Products & Initiatives Portfolio — Dila, AMANA SHIELD & ClassGPT-N",
-        description="Explore Asabiyyah's technology portfolio: Dila community savings OS, AMANA SHIELD scam detection engine, and ClassGPT-N offline multilingual tutoring framework.",
-        canonical_path="/products"
+        title="Products & Initiatives — Dila, AMANA SHIELD & ClassGPT-N | Asabiyyah Technologies Ltd",
+        description="Explore Asabiyyah's product portfolio: Dila cooperative savings software (dila-pilot.asabiyyah.com), AMANA SHIELD scam detector, and ClassGPT-N AI tutor.",
+        canonical_path="/products",
+        page_type="CollectionPage",
+        extra_graph_nodes=extra_nodes
     )
 
     header_html = render_header(active_route="/products", company_data=company_data)
@@ -31,13 +60,14 @@ def render_products_page(company_data, products_data):
     <section class="bg-gradient-to-b from-slate-50 to-white py-16 sm:py-24 border-b border-slate-100">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
+          {breadcrumbs_html}
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold mb-4 border border-slate-200">
             <span>Portfolio &amp; R&amp;D</span>
           </div>
           <h1 class="text-4xl sm:text-5xl font-extrabold text-[#0A192F] font-display tracking-tight mb-6">
             Internal Technology &amp; Civic Initiatives
           </h1>
-          <p class="text-lg text-slate-600 leading-relaxed">
+          <p class="text-lg text-slate-600 leading-relaxed" data-speakable="true">
             Alongside our commercial client engineering, Asabiyyah develops internal platforms that address acute community challenges and push the boundaries of offline-first, multilingual digital infrastructure.
           </p>
         </div>
@@ -67,7 +97,7 @@ def render_products_page(company_data, products_data):
             </div>
             <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">Internal Tool</span>
           </div>
-          <h4 class="text-lg font-bold text-[#0A192F] font-display mb-1">ResolveIQ — Incident &amp; Workflow Intelligence</h4>
+          <h2 class="text-lg font-bold text-[#0A192F] font-display mb-1">ResolveIQ — Incident &amp; Workflow Intelligence</h2>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
             An internal operational knowledge-base and customer support resolution engine developed to streamline troubleshooting for field deployments of Dila and AMANA SHIELD. Currently utilized strictly within Asabiyyah internal engineering operations.
           </p>
@@ -78,16 +108,19 @@ def render_products_page(company_data, products_data):
       </div>
     </section>
 
+    {faq_html}
+
     <!-- BOTTOM CTA BANNER -->
     <section class="py-16 bg-[#0A192F] text-white">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h3 class="text-2xl sm:text-3xl font-extrabold font-display mb-4">Interested in Pilot Participation or Research Collaboration?</h3>
+        <h2 class="text-2xl sm:text-3xl font-extrabold font-display mb-4">Interested in Pilot Participation or Research Collaboration?</h2>
         <p class="text-slate-300 text-sm max-w-xl mx-auto mb-8">
           Whether you are a cooperative organizer interested in Dila, a civic institution evaluating AMANA SHIELD, or an academic researcher, our team welcomes collaboration.
         </p>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="/contact?type=dila-pilot" class="inline-flex items-center justify-center px-7 py-3.5 text-sm font-semibold text-[#0A192F] bg-white hover:bg-slate-100 rounded-xl transition-all shadow">
-            Request Dila Pilot Access
+          <a href="https://dila-pilot.asabiyyah.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-7 py-3.5 text-sm font-semibold text-[#0A192F] bg-white hover:bg-slate-100 rounded-xl transition-all shadow">
+            <span>Request Dila Pilot Access</span>
+            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
           </a>
           <a href="/contact?type=civic" class="inline-flex items-center justify-center px-7 py-3.5 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl transition-all">
             Inquire About Civic Intelligence

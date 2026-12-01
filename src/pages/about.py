@@ -6,15 +6,51 @@ from src.components.seo import render_head
 from src.components.header import render_header
 from src.components.footer import render_footer
 from src.components.leader_card import render_leader_card
+from src.components.breadcrumbs import render_breadcrumbs, build_breadcrumb_schema
+from src.components.faq_section import render_faq_section, build_faq_schema
 
-def render_about_page(company_data, team_data):
+def render_about_page(company_data, team_data, faqs_data=None):
     # Leader cards
     leaders_html = "\n".join([render_leader_card(leader) for leader in team_data])
+    about_faqs = (faqs_data or {}).get("about", [])
+    faq_html = render_faq_section(about_faqs, section_bg="bg-slate-50/60")
+
+    breadcrumb_items = [
+        {"name": "Home", "href": "/"},
+        {"name": "About Us", "href": "/about"}
+    ]
+    breadcrumbs_html = render_breadcrumbs(breadcrumb_items)
+
+    base_url = "https://www.asabiyyah.com"
+    extra_nodes = [build_breadcrumb_schema(breadcrumb_items, "/about")]
+    for leader in team_data:
+        person_node = {
+            "@type": "Person",
+            "name": leader["name"],
+            "jobTitle": leader["role"],
+            "description": leader["summary"],
+            "worksFor": {"@id": f"{base_url}/#organization"}
+        }
+        same_as = [u for k, u in (leader.get("links") or {}).items() if k in ("github", "linkedin") and u]
+        if same_as:
+            person_node["sameAs"] = same_as
+        if leader["id"] == "muhammad-auwal-aliyu":
+            person_node["alumniOf"] = {
+                "@type": "CollegeOrUniversity",
+                "name": "Federal University of Technology Babura (FUTB)"
+            }
+        extra_nodes.append(person_node)
+
+    faq_schema = build_faq_schema(about_faqs)
+    if faq_schema:
+        extra_nodes.append(faq_schema)
 
     head_html = render_head(
-        title="About Us — Corporate Governance, Leadership & Philosophy",
-        description="Learn about Asabiyyah Technologies Ltd, our corporate philosophy of social cohesion, our founding leadership team, and our statutory governance under CAMA 2020.",
-        canonical_path="/about"
+        title="About Us — Governance, Leadership & Philosophy | Asabiyyah Technologies Ltd",
+        description="Learn about Asabiyyah Technologies Ltd (RC 9918400), our Ibn Khaldun philosophy, statutory governance under CAMA 2020, and founding leadership team.",
+        canonical_path="/about",
+        page_type="AboutPage",
+        extra_graph_nodes=extra_nodes
     )
 
     header_html = render_header(active_route="/about", company_data=company_data)
@@ -41,14 +77,15 @@ def render_about_page(company_data, team_data):
     <section class="bg-gradient-to-b from-slate-50 to-white py-16 sm:py-24 border-b border-slate-100">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
+          {breadcrumbs_html}
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold mb-4 border border-slate-200">
             <span>Corporate Identity &amp; Governance</span>
           </div>
           <h1 class="text-4xl sm:text-5xl font-extrabold text-[#0A192F] font-display tracking-tight mb-6">
             Building Technology Rooted in Social Cohesion and Rigor.
           </h1>
-          <p class="text-lg text-slate-600 leading-relaxed">
-            Asabiyyah Technologies Ltd is an African technology company incorporated under the Companies and Allied Matters Act 2020. We engineer practical software, intelligent systems, and resilient digital infrastructure tailored to African institutional and community realities.
+          <p class="text-lg text-slate-600 leading-relaxed" data-speakable="true">
+            Asabiyyah Technologies Ltd is an African technology company incorporated under the Companies and Allied Matters Act 2020 (RC 9918400). We engineer practical software, intelligent systems, and resilient digital infrastructure tailored to African institutional and community realities.
           </p>
         </div>
       </div>
@@ -268,10 +305,12 @@ def render_about_page(company_data, team_data):
       </div>
     </section>
 
+    {faq_html}
+
     <!-- BOTTOM CTA BANNER -->
     <section class="py-16 bg-[#0A192F] text-white">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h3 class="text-2xl sm:text-3xl font-extrabold font-display mb-4">Partner with Asabiyyah Technologies</h3>
+        <h2 class="text-2xl sm:text-3xl font-extrabold font-display mb-4">Partner with Asabiyyah Technologies</h2>
         <p class="text-slate-300 text-sm max-w-xl mx-auto mb-8">
           Reach our executive team to explore enterprise software development, system audits, or civic partnerships.
         </p>
