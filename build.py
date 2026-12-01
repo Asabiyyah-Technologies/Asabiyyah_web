@@ -283,7 +283,7 @@ def build():
     assets_src = os.path.join(PUBLIC_DIR, "assets")
     assets_dest = os.path.join(DIST_DIR, "assets")
     if os.path.exists(assets_src):
-        shutil.copytree(assets_src, assets_dest, dirs_exist_ok=True)
+        shutil.copytree(assets_src, assets_dest)
         print(" [✓] Copied public/assets/ -> dist/assets/")
 
     # 6. Copy Root Cloudflare Configuration Files
