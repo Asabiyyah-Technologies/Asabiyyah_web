@@ -67,6 +67,9 @@ def render_home_page(company_data, services_data, products_data, team_data, faqs
 <html lang="en" class="scroll-smooth">
 {head_html}
 <body class="bg-white text-slate-900 antialiased selection:bg-amber-100 selection:text-amber-900">
+<head>
+     <meta name="business-profile-verification" content="nQmG5cQzHJSEHEh3MHW1Dmzm6ZaHJfA1WskoyGDBkP4">
+<head>
   {header_html}
 
   <main id="main-content">
