@@ -57,7 +57,10 @@ def render_home_page(company_data, services_data, products_data, team_data, faqs
         description="Asabiyyah Technologies Ltd (RC 9918400) builds custom software, applied AI, process automation, data analytics, and offline-first systems in Nigeria.",
         canonical_path="/",
         page_type="WebPage",
-        extra_graph_nodes=extra_nodes
+        extra_graph_nodes=extra_nodes,
+        extra_meta_tags=[
+            ("business-profile-verification", "nQmG5cQzHJSEHEh3MHW1Dmzm6ZaHJfA1WskoyGDBkP4")
+        ]
     )
 
     header_html = render_header(active_route="/", company_data=company_data)
@@ -67,9 +70,6 @@ def render_home_page(company_data, services_data, products_data, team_data, faqs
 <html lang="en" class="scroll-smooth">
 {head_html}
 <body class="bg-white text-slate-900 antialiased selection:bg-amber-100 selection:text-amber-900">
-<head>
-     <meta name="business-profile-verification" content="nQmG5cQzHJSEHEh3MHW1Dmzm6ZaHJfA1WskoyGDBkP4">
-<head>
   {header_html}
 
   <main id="main-content">

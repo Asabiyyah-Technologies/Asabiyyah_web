@@ -102,7 +102,8 @@ def render_head(
     json_ld=None,
     extra_graph_nodes=None,
     keywords="",
-    noindex=False
+    noindex=False,
+    extra_meta_tags=None
 ):
     base_url = "https://www.asabiyyah.com"
     normalized_path = "/" if canonical_path in ("", "/") else canonical_path.rstrip("/")
@@ -120,6 +121,10 @@ def render_head(
         keywords
         or "Asabiyyah Technologies Ltd, African software engineering, custom software Nigeria, AI intelligent systems, business process automation, data engineering analytics, offline-first multilingual technology, Dila Adashe ledger, AMANA SHIELD, ClassGPT-N",
         quote=True,
+    )
+    extra_meta_tags_html = "".join(
+        f'  <meta name="{html_lib.escape(name, quote=True)}" content="{html_lib.escape(content, quote=True)}">\n'
+        for name, content in (extra_meta_tags or [])
     )
     robots_content = (
         "noindex, follow"
@@ -179,7 +184,7 @@ def render_head(
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{esc_title}</title>
   <meta name="description" content="{esc_desc}">
-  <meta name="keywords" content="{esc_keywords}">
+{extra_meta_tags_html}  <meta name="keywords" content="{esc_keywords}">
   <meta name="author" content="Asabiyyah Technologies Ltd">
   <meta name="robots" content="{robots_content}">
   <meta name="theme-color" content="#0D1B3E">
