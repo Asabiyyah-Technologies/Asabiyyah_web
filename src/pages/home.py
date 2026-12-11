@@ -59,7 +59,7 @@ def render_home_page(company_data, services_data, products_data, team_data, faqs
         page_type="WebPage",
         extra_graph_nodes=extra_nodes,
         extra_meta_tags=[
-            ("business-profile-verification", "nQmG5cQzHJSEHEh3MHW1Dmzm6ZaHJfA1WskoyGDBkP4")
+            ("business-profile-verification", "oPXW5e7ul17TfX6W0iiEvUIfoM0AjS0t8Qx4Tk6og5U")
         ]
     )
 
